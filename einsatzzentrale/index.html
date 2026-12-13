@@ -540,6 +540,142 @@ body.light .svc{background:#fff}
   .xpb{width:34px}
 }
 
+/* ===== Leitstellen-Stil: Kartensymbole, Wachen- und Fahrzeugfenster ===== */
+#pane{--pbg:var(--pn)}body.light #pane{--pbg:#f3f5f9}
+/* mission markers: status ring around org-coloured disc with warning sign */
+.ms{--d:calc(30px*var(--mz))}
+.ms .mcore{border:0;box-shadow:inset 0 0 0 1px rgba(0,0,0,.22),inset 0 2px 0 rgba(255,255,255,.18)}
+.ms .mcore svg{width:58%;height:58%;margin-top:-4%;filter:drop-shadow(0 1px 1px rgba(0,0,0,.35))}
+.ms .mring,.ms .mprog{width:calc(var(--d) + 10px);height:calc(var(--d) + 10px);left:calc(var(--d)/-2 - 5px);top:calc(var(--d)/-2 - 5px)}
+.ms .mring{border-width:4.5px;background:rgba(0,0,0,.12);box-shadow:0 2px 8px rgba(0,0,0,.55),inset 0 0 0 1px rgba(0,0,0,.25)}
+.ms .mprog circle{stroke:#fff;stroke-width:2.2;opacity:.9}
+.ms.sel .mcore{box-shadow:inset 0 0 0 1px rgba(0,0,0,.22)}
+.ms.sel .mring{box-shadow:0 0 0 3px rgba(255,255,255,.75),0 2px 10px rgba(0,0,0,.6)}
+.ms .mbang{left:calc(var(--d)*.24);top:calc(var(--d)*-.86);background:#e5322d;border:2px solid #fff}
+.ms .mcnt{background:#0f141c}
+/* station markers: rounded squares, white glyphs, no frame */
+.sk .sq{border:0;border-radius:9px;background:linear-gradient(180deg,rgba(255,255,255,.18),rgba(0,0,0,.16)),var(--c);box-shadow:0 0 0 1px rgba(0,0,0,.35),0 3px 8px rgba(0,0,0,.5)}
+.sk .sq svg{width:72%;height:72%;filter:drop-shadow(0 1px 0 rgba(0,0,0,.25))}
+.sk .sq.sel{box-shadow:0 0 0 2.5px #fff,0 0 0 5px var(--c),0 3px 10px rgba(0,0,0,.55)}
+.sk.hos .sq,.sk.hos.own .sq{background:#fff;border:0}
+.sk.hos .sq svg,.sk.hos.own .sq svg{fill:#e5322d;filter:none}
+.sk.hos.own .sq{box-shadow:0 0 0 2px #e5322d,0 3px 8px rgba(0,0,0,.5)}
+.sk .sfree{background:#0f141c}
+.li .ic svg use,.tchip svg use{--c:transparent}
+/* window header */
+.hero{position:relative;margin:-14px -14px 0;overflow:hidden;background:var(--c);min-height:120px}
+.hero .stsvg{display:block;width:100%;height:auto}
+.hero::after{content:"";position:absolute;left:0;right:0;bottom:0;height:42%;background:linear-gradient(transparent,var(--pbg));pointer-events:none}
+.hero.vh{background:radial-gradient(120% 90% at 50% 100%,color-mix(in srgb,var(--c) 55%,transparent),transparent 70%),linear-gradient(180deg,#1a2433,#0f141c);padding:54px 18px 34px}
+body.light .hero.vh{background:radial-gradient(120% 90% at 50% 100%,color-mix(in srgb,var(--c) 35%,transparent),transparent 70%),linear-gradient(180deg,#dfe7f1,#f3f5f9)}
+.hero.vh .sprbig{background:none;padding:0;margin:0;position:relative;z-index:1}
+.hero.vh .sprbig svg{max-height:160px;filter:drop-shadow(0 10px 12px rgba(0,0,0,.45))}
+.hero .fmsb.big{position:absolute;right:14px;bottom:30px;z-index:2}
+.hbar{position:absolute;left:10px;right:10px;top:10px;display:flex;gap:6px;align-items:center;z-index:3}
+.hb{display:inline-flex;align-items:center;gap:6px;height:32px;padding:0 12px;border-radius:999px;border:0;background:rgba(8,12,18,.62);-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px);color:#fff;font:600 13px var(--font);cursor:pointer;max-width:60%;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.hb:hover{background:rgba(8,12,18,.8)}
+.hb svg{width:16px;height:16px;fill:currentColor;flex:none}
+.hb.ck input{margin:0;accent-color:#3b8cff}
+.whd{position:relative;z-index:1;margin-top:-22px;padding:0 0 4px}
+.tchip{display:inline-flex;align-items:center;gap:6px;padding:4px 11px 4px 4px;border-radius:999px;background:var(--c);color:#fff;font:700 12px/1.2 var(--font);box-shadow:0 3px 10px rgba(0,0,0,.3)}
+.tchip svg{width:20px;height:20px;fill:#fff;background:rgba(0,0,0,.2);border-radius:999px;padding:3px}
+.wtitle{display:block;width:calc(100% + 8px);margin:8px 0 3px -8px;background:transparent;border:1px solid transparent;border-radius:9px;padding:3px 8px;font:800 21px/1.25 var(--font);color:var(--tx);letter-spacing:-.01em}
+.wtitle:hover{border-color:var(--ln2)}.wtitle:focus{border-color:var(--ac);background:var(--pn2);outline:none}
+.wsub{display:flex;align-items:center;gap:7px;color:var(--mu);font-size:12.5px;min-width:0}
+.wsub>svg{width:14px;height:14px;fill:currentColor;flex:none}
+.wsub .ell{min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.wid{margin-left:auto;font:600 11.5px ui-monospace,SFMono-Regular,Menlo,monospace;opacity:.75;white-space:nowrap;max-width:45%}
+.code{font:700 12px ui-monospace,SFMono-Regular,Menlo,monospace;letter-spacing:.02em;color:var(--tx)}
+.wsub .code{background:var(--pn3);padding:2px 7px;border-radius:6px}
+.wtabs{display:flex;gap:4px;padding:4px;margin:12px 0;border-radius:13px;background:var(--pn2);border:1px solid var(--ln)}
+.wtabs button{flex:1;border:0;background:transparent;color:var(--mu);padding:8px 4px;border-radius:9px;font:600 13px var(--font);cursor:pointer;display:flex;align-items:center;justify-content:center;gap:6px;min-width:0;white-space:nowrap}
+.wtabs button:hover{color:var(--tx)}
+.wtabs button.on{background:var(--pn3);color:var(--tx);box-shadow:0 1px 3px rgba(0,0,0,.25)}
+body.light .wtabs button.on{background:#fff}
+.wtabs small{font-size:10.5px;font-weight:700;padding:1px 6px;border-radius:999px;background:rgba(127,140,160,.22)}
+.fmsb{display:inline-grid;place-items:center;min-width:22px;height:22px;padding:0 5px;border-radius:7px;color:#fff;font:800 12.5px var(--font);box-shadow:0 0 0 2px rgba(0,0,0,.25)}
+.fmsb.big{min-width:34px;height:34px;border-radius:10px;font-size:18px;box-shadow:0 0 0 3px rgba(255,255,255,.85),0 4px 12px rgba(0,0,0,.4)}
+.eqi{display:inline-flex;gap:4px;align-items:center;flex-wrap:wrap}
+.eqi svg{width:15px;height:15px;fill:var(--mu)}
+/* vehicle cards */
+.vcl{display:flex;flex-direction:column;gap:8px}
+.vc{display:flex;gap:12px;padding:10px;border-radius:14px;background:var(--pn2);border:1px solid var(--ln);cursor:pointer;transition:border-color .15s,transform .15s}
+.vc:hover{border-color:var(--ln2);transform:translateY(-1px)}
+.vc.sel{border-color:var(--ac)}
+.vci{position:relative;flex:none;width:108px;height:70px;border-radius:10px;background:linear-gradient(180deg,#223043,#2c3a4c 72%,#1b2028 72%);display:grid;place-items:center;overflow:hidden}
+body.light .vci{background:linear-gradient(180deg,#cfe0ee,#e4eef6 72%,#a9b1b8 72%)}
+.vci svg{width:100%;height:auto;padding:4px 6px 0}
+.vci .fmsb{position:absolute;left:5px;top:5px;min-width:20px;height:20px;font-size:11.5px;border-radius:6px}
+.vcb{flex:1;min-width:0;display:flex;flex-direction:column;gap:4px}
+.vct{display:flex;align-items:baseline;gap:7px;min-width:0}
+.vct b{font-size:14.5px;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.vct span{font-size:11.5px;color:var(--mu);font-weight:600}
+.vcc{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.vcs{font-size:12px;color:var(--mu)}
+.vcp{display:flex;gap:5px;flex-wrap:wrap;margin-top:1px}
+.pill{display:inline-flex;align-items:center;gap:4px;height:22px;padding:0 8px;border-radius:999px;background:var(--pn3);color:var(--tx);font:700 11.5px var(--font);border:0;white-space:nowrap}
+.pill svg{width:12px;height:12px;fill:currentColor;opacity:.85}
+.pill.cy{color:#5cc8ff}.pill.ok{color:#45d17a}.pill.wa{color:#f5c542}.pill.bad{color:#ff6b63}
+body.light .pill.cy{color:#0a7bbf}body.light .pill.ok{color:#1b8a44}body.light .pill.wa{color:#a77a00}body.light .pill.bad{color:#c8231d}
+.pill.act{cursor:pointer;background:color-mix(in srgb,var(--ac) 18%,transparent);color:var(--ac)}
+.pill.act:hover{background:color-mix(in srgb,var(--ac) 30%,transparent)}
+.mchip{display:inline-flex;align-items:center;gap:6px;max-width:100%;align-self:flex-start;height:24px;padding:0 10px 0 6px;border-radius:999px;border:0;background:#e5322d;color:#fff;font:700 11.5px var(--font);cursor:pointer}
+.mchip span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.mchip svg{width:14px;height:14px;fill:#fff;flex:none}
+.mchip.big{height:34px;font-size:13px;margin-bottom:10px;padding:0 14px 0 10px}
+.mchip.big svg{width:17px;height:17px}
+/* station overview */
+.tiles{display:grid;grid-template-columns:repeat(4,1fr);gap:6px;margin-bottom:10px}
+.tiles>div{background:var(--pn2);border:1px solid var(--ln);border-radius:12px;padding:9px 6px;text-align:center;min-width:0}
+.tiles b{display:block;font:800 19px/1.1 var(--font)}
+.tiles b small{font-size:12px;color:var(--mu);font-weight:700}
+.tiles span{display:block;font-size:11px;color:var(--mu);margin-top:3px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.fleet{display:flex;gap:6px;overflow-x:auto;padding:8px;border-radius:14px;background:var(--pn2);border:1px solid var(--ln);margin-bottom:12px;cursor:pointer;scrollbar-width:thin}
+.fv{position:relative;flex:none;width:76px;height:44px;border-radius:9px;background:var(--pn3);display:grid;place-items:center}
+.fv svg{width:100%;height:auto;padding:0 4px}
+.fv .fmsb{position:absolute;right:-3px;top:-5px;min-width:16px;height:16px;font-size:10px;border-radius:5px;padding:0 3px}
+.fmore{flex:none;display:grid;place-items:center;width:44px;font-weight:800;color:var(--mu)}
+.fset h4{display:flex;align-items:center;gap:7px;margin:0 0 10px;font-size:13.5px}
+.fset h4 svg{width:16px;height:16px;fill:var(--mu)}
+.fl{display:grid;grid-template-columns:130px 1fr;align-items:center;gap:10px;margin-bottom:8px;font-size:13px}
+.fl>span:first-child{color:var(--mu);font-weight:600}
+.fl input,.fl select{width:100%;min-width:0}
+.fl .seg2{flex-wrap:nowrap}
+input.up{text-transform:uppercase}
+.swl{display:flex;gap:7px;flex-wrap:wrap}
+.swl .sw{width:34px;height:34px;border-radius:10px}
+.colp{display:inline-flex;align-items:center;gap:6px}
+.lnk{border:0;background:none;padding:0;color:var(--ac);font:inherit;cursor:pointer;text-decoration:underline}
+.buyg{display:grid;grid-template-columns:repeat(auto-fill,minmax(132px,1fr));gap:8px}
+.buy{display:flex;flex-direction:column;gap:2px;padding:8px;border-radius:13px;background:var(--pn2);border:1px solid var(--ln);min-width:0}
+.buy .bimg{height:52px;border-radius:9px;background:var(--pn3);display:grid;place-items:center;margin-bottom:4px;overflow:hidden}
+.buy .bimg svg{width:100%;height:auto;padding:2px 6px 0}
+.buy b{font-size:13.5px}.buy small{font-size:11px;color:var(--mu);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.buy .btn{margin-top:6px;justify-content:center}
+.buy.lock{opacity:.55}
+.exl{display:flex;flex-direction:column;gap:8px}
+.exc{display:flex;align-items:center;gap:12px;padding:11px;border-radius:14px;background:var(--pn2);border:1px solid var(--ln)}
+.exc.has{border-color:color-mix(in srgb,var(--ok) 45%,var(--ln))}
+.exc .bd{flex:1;min-width:0}.exc .bd b{display:block;font-size:13.5px}.exc .bd small{display:block;color:var(--mu);font-size:12px;margin-top:2px}
+.exi{flex:none;width:42px;height:42px;border-radius:12px;background:var(--c);display:grid;place-items:center}
+.exi svg{width:24px;height:24px;fill:#fff}
+.dots{display:flex;align-items:center;gap:4px;margin-top:6px}
+.dots i{width:18px;height:6px;border-radius:3px;background:var(--pn3)}
+.dots i.on{background:var(--ok)}
+.dots span{font-size:11px;color:var(--mu);margin-left:4px;font-weight:700}
+.eql{display:grid;grid-template-columns:1fr 1fr;gap:6px;margin-bottom:10px}
+.eql>div{display:flex;align-items:center;gap:8px;padding:7px 9px;border-radius:10px;background:var(--pn3);font-size:12.5px;min-width:0}
+.eql svg{width:18px;height:18px;fill:var(--tx);flex:none}
+@media (max-width:600px){.tiles{grid-template-columns:repeat(2,1fr)}.fl{grid-template-columns:1fr;gap:4px}.vci{width:92px;height:62px}.eql{grid-template-columns:1fr}}
+.lcode{font-size:11px;color:var(--mu);margin-left:4px}
+.whd{display:flex;flex-direction:column;align-items:flex-start}
+#pane .wtitle{display:block;width:calc(100% + 8px);margin:8px 0 3px -8px;background:transparent;border:1px solid transparent;border-radius:9px;padding:3px 8px;font:800 21px/1.25 var(--font);color:var(--tx);box-shadow:none;height:auto}
+#pane .wtitle:hover{border-color:var(--ln2)}#pane .wtitle:focus{border-color:var(--ac);background:var(--pn2)}
+.whd .wsub{width:100%}
+.hero .stsvg{height:176px}
+@media (max-width:900px){.hero .stsvg{height:118px}.hero{min-height:0}.hero.vh{padding:46px 40px 24px}.hero.vh .sprbig svg{max-height:96px}.whd{margin-top:-18px}.wtitle,#pane .wtitle{font-size:18px}}
+.hero .stsvg{border-radius:0;margin:0}
+
 </style>
 </head>
 <body class="dark">
@@ -548,11 +684,20 @@ body.light .svc{background:#fff}
 <symbol id="i-t" viewBox="0 0 24 24"><path fill-rule="evenodd" d="M12 2.2 1.3 20.8h21.4zm-1.2 6.4h2.4l-.3 6.4h-1.8zm1.2 7.6a1.4 1.4 0 1 1 0 2.8 1.4 1.4 0 0 1 0-2.8z"/></symbol>
 <symbol id="i-m" viewBox="0 0 24 24"><rect x="10" y="2" width="4" height="20" rx="1"/><rect x="10" y="2" width="4" height="20" rx="1" transform="rotate(60 12 12)"/><rect x="10" y="2" width="4" height="20" rx="1" transform="rotate(120 12 12)"/></symbol>
 <symbol id="i-p" viewBox="0 0 24 24"><path fill-rule="evenodd" d="M12 1.8 3.8 5v6.2c0 5.2 3.5 9.7 8.2 11 4.7-1.3 8.2-5.8 8.2-11V5zm0 5.4 1.4 2.9 3.2.4-2.3 2.2.6 3.2-2.9-1.6-2.9 1.6.6-3.2-2.3-2.2 3.2-.4z"/></symbol>
-<symbol id="s-F" viewBox="0 0 24 24"><path d="M9.5 7.5h5a2 2 0 0 1 2 2v10.5a2 2 0 0 1-2 2h-5a2 2 0 0 1-2-2V9.5a2 2 0 0 1 2-2zM10.5 3.5h3v3h-3zM13.5 4h4.2l1.8 2.6h-1.6l-1.2-1.4h-3.2z"/><rect x="9" y="12" width="6" height="2.2" rx=".6" fill="rgba(0,0,0,.25)"/></symbol>
-<symbol id="s-R" viewBox="0 0 24 24"><rect x="10" y="2" width="4" height="20" rx="1"/><rect x="10" y="2" width="4" height="20" rx="1" transform="rotate(60 12 12)"/><rect x="10" y="2" width="4" height="20" rx="1" transform="rotate(120 12 12)"/></symbol>
-<symbol id="s-P" viewBox="0 0 24 24"><path fill-rule="evenodd" d="M3 21V9.5L12 3l9 6.5V21h-6v-5h-6v5zm9-12.6-1 2-2.2.3 1.6 1.5-.4 2.2 2-1.1 2 1.1-.4-2.2 1.6-1.5-2.2-.3z"/></symbol>
-<symbol id="s-L" viewBox="0 0 24 24"><path fill-rule="evenodd" d="M12 2a10 10 0 1 1 0 20 10 10 0 0 1 0-20zm0 2.2a7.8 7.8 0 1 0 0 15.6 7.8 7.8 0 0 0 0-15.6zM8.2 7.5h2.3v3.4h3V7.5h2.3v9h-2.3v-3.5h-3v3.5H8.2z"/></symbol>
-<symbol id="s-H" viewBox="0 0 24 24"><path d="M5.5 3.5h3.8v6.6h5.4V3.5h3.8v17h-3.8v-6.8H9.3v6.8H5.5z"/></symbol>
+<symbol id="s-F" viewBox="0 0 24 24"><path fill-rule="evenodd" d="M10 2.4h4v1.8h-4zM7.6 7.6c0-2 2-3.4 4.4-3.4s4.4 1.4 4.4 3.4zM6.8 7.6h10.4v1.8H6.8zM8 9.4h8v9.4H8zM4.4 11H8v3.4H4.4zM16 11h3.6v3.4H16zM6 18.8h12v2.4H6zM12 11.2a1.6 1.6 0 1 0 0 3.2 1.6 1.6 0 0 0 0-3.2z"/></symbol>
+<symbol id="s-R" viewBox="0 0 24 24"><rect x="10" y="2" width="4" height="20" rx="1"/><rect x="10" y="2" width="4" height="20" rx="1" transform="rotate(60 12 12)"/><rect x="10" y="2" width="4" height="20" rx="1" transform="rotate(120 12 12)"/><path d="M11.45 5.2h1.1v13.6h-1.1z" style="fill:var(--c,#f08a00)"/><path d="M10.1 7.6c2.4.5 2.6 2 1.8 2.7-.9.8-2 1.5-.1 2.6 1.5.8 1.4 1.9.5 2.6" fill="none" stroke-width="1" stroke-linecap="round" style="stroke:var(--c,#f08a00)"/></symbol>
+<symbol id="s-P" viewBox="0 0 24 24"><path fill-rule="evenodd" d="M3 21V9l9-5.6L21 9v12zM12 8.4 8 9.9v3.3c0 2.7 1.7 4.9 4 5.6 2.3-.7 4-2.9 4-5.6V9.9zM12 10.6l.8 1.6 1.7.2-1.3 1.2.3 1.7-1.5-.8-1.5.8.3-1.7-1.3-1.2 1.7-.2z"/></symbol>
+<symbol id="s-L" viewBox="0 0 24 24"><path fill-rule="evenodd" d="M3 3.6h18V5H3zM11.3 5h1.4v2.2h-1.4zM12 7.2c4.6 0 8 2.6 8 5.6 0 2-1.6 3.4-3.6 3.4H11c-1.6 0-2.9-1.2-3-2.8H3.6l-1.2 1.9H1.2l.7-5.2h1.2l1 1.9H8c.4-2.7 1.9-4.8 4-4.8zM14 8.6c2.2.3 3.8 1.5 4.4 3.2H14zM9 18.4h10.4v1.3H9zM11 16.2h1.2v2.2H11zM16.4 16.2h1.2v2.2h-1.2z"/></symbol>
+<symbol id="s-H" viewBox="0 0 24 24"><path fill-rule="evenodd" d="M3 21V10h4V4.5h10V10h4v11h-6.5v-4h-5v4zM11 6h2v2h2v2h-2v2h-2v-2H9V8h2z"/></symbol>
+<symbol id="ic-ladder" viewBox="0 0 24 24"><path d="M6 2h2v20H6zM16 2h2v20h-2zM8 5h8v1.8H8zM8 10h8v1.8H8zM8 15h8v1.8H8z"/></symbol>
+<symbol id="ic-dog" viewBox="0 0 24 24"><path d="M12 12c3 0 5.5 3.4 5.5 5.8 0 1.6-1.3 2.4-2.8 2.4-1.2 0-1.8-.6-2.7-.6s-1.5.6-2.7.6c-1.5 0-2.8-.8-2.8-2.4C6.5 15.4 9 12 12 12zM9.5 3.5a2 2.5 0 1 1 0 5 2 2.5 0 1 1 0-5zM14.5 3.5a2 2.5 0 1 1 0 5 2 2.5 0 1 1 0-5zM5.2 7.6a1.9 2.3 0 1 1 0 4.6 1.9 2.3 0 1 1 0-4.6zM18.8 7.6a1.9 2.3 0 1 1 0 4.6 1.9 2.3 0 1 1 0-4.6z"/></symbol>
+<symbol id="ic-foam" viewBox="0 0 24 24"><path d="M8 9a4 4 0 1 1 0 8 4 4 0 0 1 0-8zM16 4a3 3 0 1 1 0 6 3 3 0 0 1 0-6zM16.5 13a3.5 3.5 0 1 1 0 7 3.5 3.5 0 0 1 0-7z"/></symbol>
+<symbol id="ic-monitor" viewBox="0 0 24 24"><path d="M4 20h8v2H4zM7 14h2v6H7zM6 11.5l9-5 1.2 2.1-9 5zM17.5 4.5l3-1.5.6 1.2-3 1.5zM18.5 8l3.3-.3.1 1.3-3.3.3z"/></symbol>
+<symbol id="ic-moon" viewBox="0 0 24 24"><path d="M20.5 14.5A8.5 8.5 0 1 1 9.5 3.5a7 7 0 0 0 11 11z"/></symbol>
+<symbol id="ic-sun" viewBox="0 0 24 24"><path d="M12 7a5 5 0 1 1 0 10 5 5 0 0 1 0-10zM11 1h2v3h-2zM11 20h2v3h-2zM1 11h3v2H1zM20 11h3v2h-3zM4.2 5.6l1.4-1.4 2.1 2.1-1.4 1.4zM16.3 17.7l1.4-1.4 2.1 2.1-1.4 1.4zM4.2 18.4l2.1-2.1 1.4 1.4-2.1 2.1zM16.3 6.3l2.1-2.1 1.4 1.4-2.1 2.1z"/></symbol>
+<symbol id="ic-cog" viewBox="0 0 24 24"><path fill-rule="evenodd" d="M10.3 2h3.4l.5 2.6 1.8.8 2.2-1.5 2.4 2.4-1.5 2.2.8 1.8 2.6.5v3.4l-2.6.5-.8 1.8 1.5 2.2-2.4 2.4-2.2-1.5-1.8.8-.5 2.6h-3.4l-.5-2.6-1.8-.8-2.2 1.5-2.4-2.4 1.5-2.2-.8-1.8L2 13.7v-3.4l2.6-.5.8-1.8-1.5-2.2 2.4-2.4 2.2 1.5 1.8-.8zM12 8.6a3.4 3.4 0 1 0 0 6.8 3.4 3.4 0 0 0 0-6.8z"/></symbol>
+<symbol id="ic-garage" viewBox="0 0 24 24"><path fill-rule="evenodd" d="M2 21V8.5L12 3l10 5.5V21h-3v-9H5v9zM6.5 13.5h11V15h-11zM6.5 16.5h11V18h-11zM6.5 19.5h11V21h-11z"/></symbol>
+<symbol id="ic-brush" viewBox="0 0 24 24"><path d="M20.7 2.3a1 1 0 0 1 0 1.4l-8.6 9.9-2.7-2.7 9.9-8.6a1 1 0 0 1 1.4 0zM8.6 12.1l3.3 3.3c-.3 2.9-2.4 5.6-7.9 5.6 1.4-1.3 1.4-2.5 1.6-4.1.2-2.4 1.1-4.4 3-4.8z"/></symbol>
 <symbol id="ic-search" viewBox="0 0 24 24"><path d="M10 3a7 7 0 0 1 5.6 11.2l5.1 5.1-1.4 1.4-5.1-5.1A7 7 0 1 1 10 3zm0 2a5 5 0 1 0 0 10 5 5 0 0 0 0-10z"/></symbol>
 <symbol id="ic-loc" viewBox="0 0 24 24"><path d="M11 1.5h2v3.6A7 7 0 0 1 18.9 11h3.6v2h-3.6A7 7 0 0 1 13 18.9v3.6h-2v-3.6A7 7 0 0 1 5.1 13H1.5v-2h3.6A7 7 0 0 1 11 5.1zm1 5.4a5.1 5.1 0 1 0 0 10.2 5.1 5.1 0 0 0 0-10.2zm0 2.4a2.7 2.7 0 1 1 0 5.4 2.7 2.7 0 0 1 0-5.4z"/></symbol>
 <symbol id="g-bed" viewBox="0 0 24 24"><path d="M3 18V7h2v6h6V9h7a3 3 0 0 1 3 3v6h-2v-2H5v2zm4-6.5a2 2 0 1 1 0-4 2 2 0 0 1 0 4z"/></symbol>
@@ -615,6 +760,7 @@ body.light .svc{background:#fff}
   <div class="hctl">
     <div class="seg" id="spd" title="Spielgeschwindigkeit (Leertaste: Pause)"><button data-spd="0">❚❚</button><button data-spd="1">1×</button><button data-spd="2">2×</button><button data-spd="4">4×</button></div>
     <button class="ib" data-act="saves" title="Spielstände verwalten" aria-label="Spielstände verwalten"><svg><use href="#ic-folder"/></svg></button>
+    <button class="ib" data-act="theme" id="bTheme" title="Dunkel / Hell umschalten" aria-label="Dunkel oder Hell umschalten"><svg><use href="#ic-sun"/></svg></button>
     <button class="ib" data-act="snd" id="bSnd" title="Ton an/aus (M)"><svg><use href="#ic-snd"/></svg></button>
     <button class="ib" data-act="help" title="Hilfe und Tastenkürzel (H)">?</button>
   </div>
@@ -989,6 +1135,10 @@ async function photon(q,bias){
     try{const j=await getJSON(`https://nominatim.openstreetmap.org/search?format=json&limit=6&accept-language=de&q=${encodeURIComponent(q)}`,{},8000);
       return j.map(x=>({n:x.display_name,short:x.display_name.split(',')[0],city:x.display_name.split(',')[0],ll:[+x.lat,+x.lon]}))}
     catch(e2){return null}}}
+async function photonAdr(ll){
+  try{const j=await getJSON(`https://photon.komoot.io/reverse?lat=${ll[0]}&lon=${ll[1]}&lang=de`,{},8000);const p=(j.features&&j.features[0]&&j.features[0].properties)||{};
+    const a=[p.street?p.street+(p.housenumber?' '+p.housenumber:''):p.name,[p.postcode,p.city||p.town||p.village].filter(Boolean).join(' ')].filter(Boolean).join(', ');return a}
+  catch(e){return ''}}
 async function photonRev(ll){
   try{const j=await getJSON(`https://photon.komoot.io/reverse?lat=${ll[0]}&lon=${ll[1]}&lang=de`,{},8000);const p=(j.features&&j.features[0]&&j.features[0].properties)||{};return p.city||p.town||p.village||p.name||''}
   catch(e){return ''}}
@@ -997,9 +1147,10 @@ async function photonRev(ll){
 /* ---------- vehicle sprites (side view, facing right) ---------- */
 const lum=h=>{const n=parseInt(h.slice(1),16);return ((n>>16&255)*.299+(n>>8&255)*.587+(n&255)*.114)/255};
 function colsOf(v){
-  const k=VT[v.t].k,L=LIV[k];
-  if(v.liv==='custom'&&v.cl){const b=v.cl.b,s=v.cl.s;return {b,s,t:Math.abs(lum(b)-lum(s))>.3?s:(lum(b)>.55?'#1a1a1a':'#ffffff')}}
-  return (L.find(x=>x[0]===v.liv)||L[0])[2];
+  const k=VT[v.t].k,L=LIV[k];let C;
+  if(v.liv==='custom'&&v.cl){const b=v.cl.b,s=v.cl.s;C={b,s,t:Math.abs(lum(b)-lum(s))>.3?s:(lum(b)>.55?'#1a1a1a':'#ffffff')}}
+  else C=(L.find(x=>x[0]===v.liv)||L[0])[2];
+  return v.lb?{...C,lb:v.lb}:C;
 }
 /* building blocks, all id-free so hundreds of sprites can live on one page */
 const GLS='#9fc4dc',DK='#1d2024';
@@ -1012,7 +1163,7 @@ const BLh=(x,y,w,h,c)=>`<rect class="bl ${c}" x="${x}" y="${y}" width="${w}" hei
 const GW=(x,y,c,r=15)=>`<circle class="gl ${c}" cx="${x}" cy="${y}" r="${r}"/>`;
 /* roof light bar with two blue domes */
 const lbar=(x,y,w)=>`<rect x="${x}" y="${y}" width="${w}" height="7" rx="2.4" fill="#1a2029"/><rect x="${x+1.4}" y="${y+5}" width="${w-2.8}" height="1.6" fill="#c9ced3"/>`+BLh(x+1.6,y+.9,w/2-2.4,4.4,'a')+BLh(x+w/2+.8,y+.9,w/2-2.4,4.4,'b')+GW(x+w*.27,y+3,'a')+GW(x+w*.73,y+3,'b');
-const txt=(x,y,w,fs,s,fill)=>!s||fill==='none'?'':`<text x="${x}" y="${y}" font-size="${fs}" font-weight="800" fill="${fill}" text-anchor="middle" font-family="Arial,Helvetica,sans-serif" textLength="${w}" lengthAdjust="spacingAndGlyphs">${s}</text>`;
+const txt=(x,y,w,fs,s,fill)=>!s||fill==='none'?'':`<text x="${x}" y="${y}" font-size="${fs}" font-weight="800" fill="${fill}" text-anchor="middle" font-family="Arial,Helvetica,sans-serif" textLength="${w}" lengthAdjust="spacingAndGlyphs">${esc(s)}</text>`;
 function stripe(x,y,w,h,C){
   if(C.p!=='check')return `<rect x="${x}" y="${y}" width="${w}" height="${h}" fill="${C.s}"/>`;
   const q=h/2;let s=`<rect x="${x}" y="${y}" width="${w}" height="${h}" fill="${C.s2}"/>`;
@@ -1047,7 +1198,7 @@ function cabV(c,top){
    +mirror(194,top+12)+frontEnd(231,top+34)}
 
 function spriteT(t,C,attr=''){
-  const d=VT[t],sh=d.sh,k=d.k,b=C.b,c=C.c||b,tx=C.t,lb=d.lb;
+  const d=VT[t],sh=d.sh,k=d.k,b=C.b,c=C.c||b,tx=C.t,lb=C.lb||d.lb;
   let g='<ellipse cx="120" cy="104.6" rx="112" ry="3.4" fill="rgba(0,0,0,.28)"/>';
   if(sh==='heli'){
     g+=`<path d="M6 26H18L30 60H14Z" fill="${b}"/><circle class="trot" cx="17" cy="50" r="7.5" fill="none" stroke="#2a2d31" stroke-width="2"/><path d="M20 50L96 47V61L22 57Z" fill="${b}"/><rect x="40" y="52" width="50" height="2.6" fill="${C.s}"/>`
@@ -1147,7 +1298,8 @@ function stSVG(st){
   const vs=S.v.filter(v=>v.st===st.id),cap=capOf(st),n=Math.max(2,Math.min(cap,8)),W=360;
   const wall={F:'#e8dcc4',R:'#f1f1ee',P:'#d8dde3',L:'#cdd4da'}[st.t],door={F:'#c8161d',R:'#f08a00',P:'#1f4fa3',L:'#7d868e'}[st.t];
   const bw=Math.min(62,300/n),x0=(W-bw*n)/2;
-  let g=`<rect width="${W}" height="160" fill="#cfe6f5"/><rect y="140" width="${W}" height="20" fill="#8f979e"/><path d="M0 141H${W}" stroke="#fff" stroke-width="1.5" stroke-dasharray="14 10"/>`;
+  const nt=P.theme==='dark';
+  let g=`<rect width="${W}" height="160" fill="${nt?'#16243c':'#cfe6f5'}"/>${nt?'<circle cx="326" cy="26" r="11" fill="#f3efd2"/><circle cx="321" cy="22" r="11" fill="#16243c"/><g fill="#dfe8ff"><circle cx="40" cy="20" r="1.2"/><circle cx="96" cy="12" r="1"/><circle cx="170" cy="22" r="1.3"/><circle cx="250" cy="14" r="1"/><circle cx="292" cy="40" r=".9"/><circle cx="20" cy="52" r=".9"/></g>':''}<rect y="140" width="${W}" height="20" fill="#8f979e"/><path d="M0 141H${W}" stroke="#fff" stroke-width="1.5" stroke-dasharray="14 10"/>`;
   if(st.t==='L'){
     g+=`<path d="M40 140V70Q40 40 120 40Q200 40 200 70V140Z" fill="${wall}"/><rect x="60" y="78" width="120" height="62" fill="#2a2d31"/>`;
     const v=vs[0];if(v&&v.s===2)g+=sprite(v,'x="66" y="88" width="108" height="50"');
@@ -1162,9 +1314,9 @@ function stSVG(st){
       g+=`<circle cx="${x+w/2}" cy="71" r="3.2" fill="${!v?'#9aa3ab':v.s===2?'#2fbf5a':v.s===6?'#8a8f94':'#f0b400'}"/>`;
     }
   }
-  const nm=esc(st.n),sw=Math.min(300,nm.length*9.5+20);
+  const lt=(st.t==='L'?st.n:stSub(st)).toUpperCase(),nm=esc(lt),sw=Math.min(300,lt.length*9.5+20);
   g+=`<rect x="${(W-sw)/2}" y="${st.t==='L'?8:44}" width="${sw}" height="20" rx="3" fill="#fff"/><text x="${W/2}" y="${st.t==='L'?23:59}" font-size="13" font-weight="800" fill="${door}" text-anchor="middle" font-family="Arial,Helvetica,sans-serif" textLength="${sw-16}" lengthAdjust="spacingAndGlyphs">${nm}</text>`;
-  return `<svg viewBox="0 0 ${W} 160" class="stsvg" role="img" aria-label="${nm}">${g}</svg>`;
+  return `<svg viewBox="0 0 ${W} 160" class="stsvg" preserveAspectRatio="xMidYMid slice" role="img" aria-label="${esc(st.n)}">${g}</svg>`;
 }
 
 /* ---------- top-down sprites for the map (front points up) ---------- */
@@ -1208,11 +1360,13 @@ function topSVG(v,scale=1){const C=colsOf(v),r=topT(v.t,C,v.mods);return `<svg c
 /* ---------- state ---------- */
 let S=null;
 const RT={sel:null,selV:null,selS:null,tab:'m',dirty:1,spawning:0,build:null,toast:[],lastSave:0,speed:1,setupBusy:0,radioN:0};
-function defPrefs(){return {map:'satp',vs:'top',vsz:1,ssz:1,msz:1,bl:1,lbl:1,eta:1,smoke:1,pulse:1,routes:'sel',rad:0,theme:'light',side:'r',
+function defPrefs(){return {map:'satp',vs:'top',vsz:1,ssz:1,msz:1,bl:1,lbl:1,eta:1,smoke:1,pulse:1,routes:'sel',rad:0,theme:'dark',themeV:1,vlbl:'code',mico:'warn',side:'r',
   radio:{F:1,R:1,P:1,L:1,sys:1},snd:1,vol:.6,tts:0,water:1,grey:0,poi:{F:1,R:1,P:1,L:1,H:1,veh:1,hyd:1,pl:1},maxm:15,rate:1,
   mix:{brand:1,thl:1,rd:1,pol:1},wauto:1,goal:0,notes:'',view:null,msort:'new',mfilt:'',mcat:'',mmin:0,help:1}}
 let P=defPrefs();
 try{const p=JSON.parse(localStorage.getItem(PKEY)||'null');if(p)P={...P,...p,radio:{...P.radio,...(p.radio||{})},poi:{...P.poi,...(p.poi||{})},mix:{...P.mix,...(p.mix||{})}}}catch(e){}
+/* dark mode is the default since v3: switch existing players over once */
+if(!P.themeV){P.theme='dark';if(P.map==='str')P.map='dark';P.themeV=1}
 const savePrefs=()=>{try{localStorage.setItem(PKEY,JSON.stringify(P))}catch(e){}};
 
 const uid=()=>'x'+(S.seq++).toString(36);
@@ -1233,6 +1387,27 @@ const orgsOwned=()=>new Set(S.st.map(s=>s.t==='L'?'R':s.t));
 const lpm=x=>x*WS/60,toLpm=x=>x*60/WS;
 const USE=200,TOPUP=1000,LINEMAX=1600,AIRV=64;
 const vName=v=>v.n||(v.t+' '+v.idx);
+/* short vehicle code like "ST-LF01": game prefix + type + running number per type */
+const nextNo=t=>Math.max(0,...S.v.filter(x=>x.t===t).map(x=>x.no||0))+1;
+function ensureNo(){for(const v of S.v)if(!v.no)v.no=nextNo(v.t)}
+function autoKenn(o){const w=String(o||'').normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/ß/g,'ss').toUpperCase().replace(/[^A-Z ]/g,'').trim().split(/\s+/);
+  return (w.length>1&&w[1].length>2?w[0][0]+w[1][0]:(w[0]||'EZ').slice(0,2))||'EZ'}
+const kennOf=()=>S.kenn||autoKenn(S.ort);
+const vAuto=v=>kennOf()+'-'+v.t.toUpperCase().replace(/[^A-Z0-9]/g,'')+String(v.no||v.idx).padStart(2,'0');
+const vCode=v=>v.cs||vAuto(v);
+const vLabel=v=>P.vlbl==='name'?vName(v):vCode(v);
+/* equipment shown as small icons on vehicle cards */
+function eqOf(v){const d=VT[v.t],r=rolesOf(v),e=[];
+  if(tankCap(v))e.push(['ic-drop','Wassertank '+fmt(tankCap(v))+' l']);
+  if(hoseOf(v))e.push(['ic-hose',fmt(hoseOf(v))+' m Schlauch']);
+  if(airCap(v))e.push(['ic-lung','Atemschutz: '+AB[v.t]+' Flaschen']);
+  if(r.includes('RW'))e.push(['ic-tool','Technische Hilfe (Rettungssatz)']);
+  if(r.includes('DLK'))e.push(['ic-ladder','Hubrettung']);
+  if(d.tr)e.push(['g-med','Patiententransport: '+d.tr]);
+  if(d.pc)e.push(['ic-cuff','Gefangenentransport: '+d.pc]);
+  for(const k of v.mods){const m=MOD[k];if(m&&m.ab)e.push([k==='hund'?'ic-dog':'ic-foam',m.n])}
+  if(v.mods.includes('monitor'))e.push(['ic-monitor',MOD.monitor.n]);
+  return e}
 function callsign(v){
   const st=stOf(v),n=st?st.num:1,o=S.ort,k=kOf(v);
   if(k==='L')return 'Christoph '+o+' '+n;
@@ -1256,7 +1431,7 @@ function addStation(t,ll,free){
   return st}
 function addVehicle(t,st){
   const idx=S.v.filter(v=>v.st===st.id&&v.t===t).length+1;
-  const v={id:uid(),t,st:st.id,idx,n:'',s:2,ll:[...st.ll],m:null,job:null,mv:null,liv:VT[t].dl||LIV[VT[t].k][0][0],cl:null,mods:[],tank:0,air:0,km:0,hp:100,load:0,sus:0};
+  const v={id:uid(),t,st:st.id,idx,no:nextNo(t),n:'',s:2,ll:[...st.ll],m:null,job:null,mv:null,liv:VT[t].dl||LIV[VT[t].k][0][0],cl:null,mods:[],tank:0,air:0,km:0,hp:100,load:0,sus:0};
   v.tank=tankCap(v);v.air=airCap(v);S.v.push(v);return v}
 const canPark=(st,t)=>{const k=VT[t].k;return k===STY[st.t].k||(st.t==='F'&&k==='R'&&st.ext.rd)};
 const freeBays=st=>capOf(st)-S.v.filter(v=>v.st===st.id).length;
@@ -1832,7 +2007,7 @@ function missionHTML(m,vs,att){
   const p=Math.round((m.prog||0)*113);
   return `<div class="mk ms st-${st}${P.pulse&&st==='new'?' pulse':''}${RT.sel===m.id?' sel':''}" data-m="${m.id}">${smoke}<div class="mring"></div>`
    +`<svg class="mprog" viewBox="0 0 40 40"><circle cx="20" cy="20" r="18" stroke-dasharray="${p} 200"/></svg>`
-   +`<div class="mcore" style="background:${mBg(m)}"><svg><use href="#${GLY[e.g]}"/></svg></div>`
+   +`<div class="mcore" style="background:${mBg(m)}"><svg><use href="#${P.mico==='kat'?GLY[e.g]:'i-t'}"/></svg></div>`
    +(att?'<div class="mbang" title="Benötigt Aufmerksamkeit">!</div>':'')+(cnt?`<div class="mcnt">${cnt}</div>`:'')
    +(P.lbl?`<div class="mlb">${esc(e.kw)} · ${esc(mName(m))}</div>`:'')+'</div>'}
 function stationHTML(st){
@@ -1848,7 +2023,7 @@ function vehHTML(v){
   if(P.vs==='dot')inner=`<div class="vdot" style="--c:${KC[k]};--sc:${STC[v.s]}">${v.s}</div>`;
   else if(P.vs==='side')inner=`<div class="vside">${sprite(v)}</div>`;
   else inner=`<div class="vtop">${topSVG(v)}</div>`;
-  return `<div class="mk vm${on?' on':''} s${v.s}${RT.selV===v.id?' sel':''}" data-v="${v.id}">${inner}<div class="vlb"><b>${esc(vName(v))}</b><span class="veta"></span></div></div>`}
+  return `<div class="mk vm${on?' on':''} s${v.s}${RT.selV===v.id?' sel':''}" data-v="${v.id}">${inner}<div class="vlb"><b>${esc(vLabel(v))}</b><span class="veta"></span></div></div>`}
 
 /* ---------- sync markers with state ---------- */
 function syncMap(full){
@@ -1873,7 +2048,7 @@ function syncMap(full){
   /* missions */
   for(const m of S.m){
     const vs=assigned(m),att=m.att&&m.att.length>0;
-    const sig=[mState(m,vs),vs.length,att,Math.round((m.prog||0)*30),CI[m.ci].wat?Math.round(m.fire/8):0,RT.sel===m.id,m.exp,P.grey,P.lbl,P.smoke,P.pulse,m.nm,m.ci,m.np,m.ns,JSON.stringify(m.q)].join('|');
+    const sig=[mState(m,vs),vs.length,att,Math.round((m.prog||0)*30),CI[m.ci].wat?Math.round(m.fire/8):0,RT.sel===m.id,m.exp,P.grey,P.lbl,P.smoke,P.pulse,P.mico,m.nm,m.ci,m.np,m.ns,JSON.stringify(m.q)].join('|');
     let mk=MK.m.get(m.id);
     if(!mk){const mm=L.marker(m.ll,{icon:divI(missionHTML(m,vs,att),'zms'),zIndexOffset:500}).addTo(MAP);mm.on('click',e=>{L.DomEvent.stop(e);openMission(m.id)});
       mm.bindTooltip('',{direction:'top',offset:[0,-18],className:'mtip'});mk={m:mm,sig};MK.m.set(m.id,mk)}
@@ -1885,7 +2060,7 @@ function syncMap(full){
     const out=showV&&!(v.s===2||v.s===6)&&!(v.job==='hand'&&false);
     let mk=MK.v.get(v.id);
     if(!out){if(mk){MAP.removeLayer(mk.m);MK.v.delete(v.id)}continue}
-    const sig=[v.s,v.liv,v.cl&&v.cl.b,v.cl&&v.cl.s,v.mods.join(),P.vs,P.bl,v.sig,v.job,RT.selV===v.id,v.n,RT.gfxv||0].join('|');
+    const sig=[v.s,v.liv,v.cl&&v.cl.b,v.cl&&v.cl.s,v.mods.join(),P.vs,P.bl,v.sig,v.job,RT.selV===v.id,vLabel(v),v.lb,RT.gfxv||0].join('|');
     const pos=vpos(v);
     if(!mk){const m=L.marker(pos,{icon:divI(vehHTML(v),'zv'),zIndexOffset:900}).addTo(MAP);m.on('click',e=>{L.DomEvent.stop(e);openVehicle(v.id)});mk={m,sig,el:null};MK.v.set(v.id,mk)}
     else if(mk.sig!==sig){mk.m.setIcon(divI(vehHTML(v),'zv'));mk.sig=sig;mk.el=null}}
@@ -2091,24 +2266,6 @@ function paneStations(){
       return `<div class="li" data-act="openS" data-id="${st.id}">${orgIc(t,'s-'+t,1)}<div class="bd"><b>${esc(st.n)}</b><small>${fr} von ${vs.length} frei · ${capOf(st)} Stellplätze${t==='P'?` · Zellen ${st.cells.length}/${cellCap(st)}`:''}${rep?` · ${rep} reparaturbedürftig`:''}</small></div><div class="row" style="gap:3px">${vs.slice(0,6).map(v=>stB(v.s)).join('')}</div></div>`}).join('')+'</div>'}
   h+=`<h3>Krankenhäuser ${S.hs==='load'?'<span class="mu">(werden geladen …)</span>':S.hs==='est'?'<span class="mu">(geschätzt, keine Daten)</span>':''}</h3><div class="list">`+S.h.map(x=>({x,d:hav(x.ll,S.c)})).sort((a,b)=>(b.x.own-a.x.own)||a.d-b.d).map(({x,d})=>`<div class="li" data-act="openH" data-id="${x.id}"><div class="ic sq" style="background:${x.own?'#e5322d':'#fff'}"><svg style="fill:${x.own?'#fff':'#e5322d'}"><use href="#s-H"/></svg></div><div class="bd"><b>${esc(x.n)}</b><small>${x.own?`Eigenes Haus · Betten ${x.pts.length}/${bedCap(x)}`:fmtD(d)+' vom Zentrum'}</small></div></div>`).join('')+'</div>';
   return h}
-function stationDetail(st){
-  const vs=S.v.filter(v=>v.st===st.id),d=STY[st.t];
-  let h=`<div class="row" style="margin-bottom:8px"><button class="btn sm" data-act="back"><svg><use href="#ic-back"/></svg>Wachen</button><span class="sp"></span><button class="btn sm" data-act="flyS" data-id="${st.id}"><svg><use href="#ic-pin"/></svg>Karte</button></div>`;
-  h+=stSVG(st);
-  h+=`<div class="row" style="margin-bottom:10px"><input type="text" value="${esc(st.n)}" data-ren="s:${st.id}" maxlength="40" style="flex:1" title="Name der Wache"><span class="tag" style="background:${KC[st.t]};color:#fff">${d.n}</span></div>`;
-  h+=`<div class="row" style="margin-bottom:6px"><h3 style="margin:0">Fahrzeuge ${vs.length}/${capOf(st)}</h3><span class="sp"></span>${vs.some(v=>v.hp<99&&v.s===2)?`<button class="btn sm" data-act="repAll" data-id="${st.id}"><svg><use href="#ic-wrench"/></svg>Alle reparieren</button>`:''}${st.t==='P'&&vs.some(v=>VT[v.t].pc&&isFree(v)&&v.s===2)?`<button class="btn sm" data-act="patAll" data-id="${st.id}">Alle auf Streife</button>`:''}</div><div class="list">`;
-  h+=vs.map(v=>`<div class="li" data-act="openV" data-id="${v.id}"><div class="thumb">${sprite(v)}</div><div class="bd"><b>${esc(vName(v))}</b><small>${esc(VT[v.t].n)} · ${vText(v)}</small>${v.hp<60?`<small style="color:#ffb15a">Zustand ${Math.round(v.hp)} %</small>`:''}</div>${stB(v.s)}</div>`).join('')||'<div class="empty">Keine Fahrzeuge</div>';
-  h+='</div>';
-  const can=Object.entries(VT).filter(([t])=>canPark(st,t));
-  h+=`<h3>Fahrzeug kaufen ${freeBays(st)<=0?'<span class="tag bad">kein Stellplatz frei</span>':''}</h3><div class="list">`+can.map(([t,dd])=>{const lock=S.lvl<dd.lv;
-    return `<div class="li${lock?' lock':''}" style="cursor:default"><div class="thumb">${spriteDef(t)}</div><div class="bd"><b>${t} · ${esc(dd.n)}</b><small title="${esc(dd.ds)}">${esc(dd.ds)}</small></div><button class="btn sm ${lock?'':'pri'}" data-act="buyV" data-id="${st.id}" data-t="${t}" ${lock||freeBays(st)<=0?'disabled':''}>${lock?'Lvl '+dd.lv:fmt(dd.cost)+' €'}</button></div>`}).join('')+'</div>';
-  const ex=Object.entries(EXT).filter(([k,x])=>x.for.includes(st.t));
-  if(ex.length){h+='<h3>Ausbau</h3><div class="list">'+ex.map(([k,x])=>{const n=st.ext[k]||0,lock=S.lvl<x.lv,max=n>=x.max;
-    return `<div class="li" style="cursor:default"><div class="bd"><b>${esc(x.n)} ${x.max>1?`<span class="mu">${n}/${x.max}</span>`:n?'<span class="tag ok">vorhanden</span>':''}</b>${x.ds?`<small>${esc(x.ds)}</small>`:''}</div><button class="btn sm${max||lock?'':' pri'}" data-act="buyExt" data-id="${st.id}" data-k="${k}" ${max||lock?'disabled':''}>${max?'fertig':lock?'Lvl '+x.lv:fmt(x.cost)+' €'}</button></div>`}).join('')+'</div>'}
-  if(st.t==='P'){h+=`<h3>Gewahrsam ${st.cells.length}/${cellCap(st)}</h3>`+(st.cells.length?'<div class="list">'+st.cells.map((c,i)=>`<div class="li" style="cursor:default"><svg style="width:20px;height:20px;fill:var(--mu)"><use href="#ic-cuff"/></svg><div class="bd"><b>Zelle ${i+1}</b><small>Entlassung in ${fmtT(c.u-S.t)} · Belohnung ${fmt(c.cr)} €</small></div></div>`).join('')+'</div>':'<div class="empty">Alle Zellen frei</div>')}
-  const val=Math.round(d.cost*.5+vs.reduce((a,v)=>a+VT[v.t].cost*.5,0));
-  h+=`<div style="margin-top:14px"><button class="btn bad blk" data-act="sellS" data-id="${st.id}">Wache verkaufen (+${fmt(val)} €)</button></div>`;
-  return h}
 function hospDetail(x){
   let h=`<div class="row" style="margin-bottom:8px"><button class="btn sm" data-act="back"><svg><use href="#ic-back"/></svg>Wachen</button><span class="sp"></span><button class="btn sm" data-act="flyH" data-id="${x.id}"><svg><use href="#ic-pin"/></svg>Karte</button></div>`;
   h+=`<div class="card"><div class="row"><div class="ic sq" style="width:40px;height:40px;border-radius:10px;display:grid;place-items:center;background:${x.own?'#e5322d':'#fff'}"><svg style="width:24px;height:24px;fill:${x.own?'#fff':'#e5322d'}"><use href="#s-H"/></svg></div>`;
@@ -2132,45 +2289,8 @@ function paneVehicles(){
   <input type="search" placeholder="Suchen (Name, Typ, Wache, Funkrufname)" data-vf="q" value="${esc(f.q)}" style="width:100%;margin-bottom:6px">
   <div class="seg2" style="margin-bottom:6px">${[['','Alle'],['F','Feuerwehr'],['R','Rettung'],['P','Polizei']].map(([k,n])=>`<button class="${f.k===k?'on':''}" data-act="vfk" data-k="${k}">${n}</button>`).join('')}</div>
   <div class="seg2" style="margin-bottom:10px">${[['','Jeder Status'],['1','1'],['2','2'],['3','3'],['4','4'],['6','6'],['7','7'],['rep','Reparatur']].map(([k,n])=>`<button class="${f.s===k?'on':''}" data-act="vfs" data-k="${k}">${n}</button>`).join('')}</div><div class="list">`;
-  h+=vs.map(v=>`<div class="li${RT.selV===v.id?' sel':''}" data-act="openV" data-id="${v.id}">${stB(v.s)}<div class="thumb${blOn(v)?' on':''}">${sprite(v)}</div><div class="bd"><b>${esc(vName(v))} <span class="mu sm">${v.t}</span></b><small>${esc((stOf(v)||{}).n||'')} · ${vText(v)}</small></div>${tankCap(v)?`<div style="width:44px" title="Wassertank ${fmt(v.tank)} l">${bar(v.tank/tankCap(v),'cy')}</div>`:''}${v.hp<60?`<span class="tag wa" title="Zustand">${Math.round(v.hp)} %</span>`:''}</div>`).join('')||'<div class="empty">Keine Fahrzeuge für diesen Filter</div>';
+  h+=vs.map(v=>`<div class="li${RT.selV===v.id?' sel':''}" data-act="openV" data-id="${v.id}">${stB(v.s)}<div class="thumb${blOn(v)?' on':''}">${sprite(v)}</div><div class="bd"><b>${esc(vName(v))} <span class="code lcode">${esc(vCode(v))}</span></b><small>${esc((stOf(v)||{}).n||'')} · ${vText(v)}</small></div>${tankCap(v)?`<div style="width:44px" title="Wassertank ${fmt(v.tank)} l">${bar(v.tank/tankCap(v),'cy')}</div>`:''}${v.hp<60?`<span class="tag wa" title="Zustand">${Math.round(v.hp)} %</span>`:''}</div>`).join('')||'<div class="empty">Keine Fahrzeuge für diesen Filter</div>';
   return h+'</div>'}
-function vehicleDetail(v){
-  const d=VT[v.t],k=kOf(v),st=stOf(v),C=colsOf(v),on=blOn(v)||RT.prevBl;
-  let h=`<div class="row" style="margin-bottom:8px"><button class="btn sm" data-act="backV"><svg><use href="#ic-back"/></svg>Fuhrpark</button><span class="sp"></span>${v.s!==2&&v.s!==6?`<button class="btn sm" data-act="flyV" data-id="${v.id}"><svg><use href="#ic-pin"/></svg>Karte</button>`:''}</div>`;
-  h+=`<div class="sprbig ${on?'on':''}">${sprite(v)}</div>`;
-  h+=`<div class="row" style="margin-bottom:8px"><input type="text" value="${esc(v.n)}" placeholder="${esc(v.t+' '+v.idx)}" data-ren="v:${v.id}" maxlength="30" style="flex:1" title="Eigener Name"><label class="ck sm"><input type="checkbox" data-act="prevBl" ${RT.prevBl?'checked':''}>Blaulicht</label></div>`;
-  h+=`<div class="kv card"><span>Typ</span><span>${esc(d.n)} (${v.t})</span><span>Funkrufname</span><span>${esc(callsign(v))}</span><span>Wache</span><span>${esc(st?st.n:'')}</span><span>Status</span><span>${stB(v.s)} ${vText(v)}</span>`;
-  if(v.s===3||v.s===7||v.s===1){const a=etaOf(v);if(a)h+=`<span>Ankunft in</span><span>${fmtT(a)}</span>`}
-  if(tankCap(v))h+=`<span>Wassertank</span><span>${fmt(v.tank)} / ${fmt(tankCap(v))} l ${bar(v.tank/tankCap(v),'cy')}</span>`;
-  if(hoseOf(v))h+=`<span>Schlauch</span><span>${fmt(hoseOf(v))} m</span>`;
-  if(airCap(v))h+=`<span>Atemschutz</span><span>${Math.ceil(v.air/BOT)}/${AB[v.t]} Flaschen</span>`;
-  if(d.tr)h+=`<span>Patienten</span><span>bis ${d.tr}</span>`;if(d.pc)h+=`<span>Gefangene</span><span>bis ${d.pc}</span>`;
-  h+=`<span>Kilometer</span><span>${fmt(v.km)} km</span><span>Zustand</span><span>${Math.round(v.hp)} % ${bar(v.hp/100,v.hp<35?'bad':v.hp<60?'wa':'ok')}</span></div>`;
-  h+='<div class="row w" style="margin-bottom:10px">';
-  if(v.s===2&&v.hp<99)h+=`<button class="btn" data-act="repV" data-id="${v.id}"><svg><use href="#ic-wrench"/></svg>Reparieren (${fmt(repairCost(v))} €)</button>`;
-  if(d.pc&&isFree(v)&&v.job!=='patrol')h+=`<button class="btn pri" data-act="patrol" data-id="${v.id}">Auf Streife schicken</button>`;
-  if(v.job==='patrol')h+=`<button class="btn" data-act="home" data-id="${v.id}">Streife beenden</button>`;
-  if(v.s===3||v.s===4)h+=`<button class="btn bad" data-act="recallV" data-id="${v.id}">Zurückalarmieren</button>`;
-  if(v.m&&mOf(v.m))h+=`<button class="btn" data-act="openM" data-id="${v.m}">Zum Einsatz</button>`;
-  h+='</div>';
-  /* livery */
-  h+=`<h3>Lackierung</h3><div class="row w" style="gap:6px;margin-bottom:8px">`+LIV[k].map(([id,n,c])=>`<button class="sw${v.liv===id?' on':''}" data-act="liv" data-id="${v.id}" data-k="${id}" title="${esc(n)}" style="background:linear-gradient(135deg,${c.b} 0 55%,${c.s} 55% 75%,${c.s2||c.c||c.b} 75%)"></button>`).join('')
-    +`<button class="sw${v.liv==='custom'?' on':''}" data-act="liv" data-id="${v.id}" data-k="custom" title="Eigene Farben" style="background:conic-gradient(red,yellow,lime,cyan,blue,magenta,red)"></button></div>`;
-  if(v.liv==='custom'){const c=v.cl||{b:C.b,s:C.s};h+=`<div class="row" style="margin-bottom:8px"><label class="sm">Karosserie <input type="color" value="${c.b}" data-col="b" data-id="${v.id}"></label><label class="sm">Streifen <input type="color" value="${c.s}" data-col="s" data-id="${v.id}"></label></div>`}
-  h+=`<button class="btn sm" data-act="livAll" data-id="${v.id}" style="margin-bottom:6px">Lackierung auf alle ${v.t} übertragen</button>`;
-  h+=gfxRow(v.t);
-  /* modules */
-  const mods=Object.entries(MOD).filter(([mk])=>modOk(v.t,mk));
-  if(mods.length){h+='<h3>Module</h3><div class="list">'+mods.map(([mk,m])=>{const has=v.mods.includes(mk),lock=S.lvl<m.lv;
-    return `<div class="li" style="cursor:default"><div class="bd"><b>${esc(m.n)} ${has?'<span class="tag ok">verbaut</span>':''}</b><small>${esc(m.ds)}</small></div>${has?`<button class="btn sm" data-act="modRm" data-id="${v.id}" data-k="${mk}" ${v.s!==2?'disabled':''} title="Ausbauen (ohne Erstattung)">Ausbauen</button>`:`<button class="btn sm${lock?'':' pri'}" data-act="modAdd" data-id="${v.id}" data-k="${mk}" ${lock||v.s!==2?'disabled':''} title="${v.s!==2?'Nur auf der Wache':''}">${lock?'Lvl '+m.lv:fmt(m.cost)+' €'}</button>`}</div>`}).join('')+'</div>'}
-  if(tankCap(v)>=4000)h+=`<label class="ck"><input type="checkbox" data-act="pendDef" data-id="${v.id}" ${v.pend?'checked':''}>Pendelverkehr: holt automatisch Wasser, wenn der Tank leer ist</label>`;
-  /* move & sell */
-  const tgt=S.st.filter(s=>s.id!==v.st&&canPark(s,v.t)&&freeBays(s)>0);
-  h+=`<h3>Verwaltung</h3><div class="row w">`;
-  if(tgt.length&&v.s===2)h+=`<select id="mvSel">${tgt.map(s=>`<option value="${s.id}">${esc(s.n)}</option>`).join('')}</select><button class="btn" data-act="moveV" data-id="${v.id}">Verlegen</button>`;
-  h+=`<span class="sp"></span><button class="btn bad" data-act="sellV" data-id="${v.id}" ${v.s!==2?'disabled':''}>Verkaufen (+${fmt(VT[v.t].cost/2)} €)</button></div>`;
-  return h}
-
 function paneQuests(){
   ensureDaily();const a=xpAt(S.lvl),b=xpAt(S.lvl+1),f=S.lvl>=MAXL?1:(S.xp-a)/(b-a);
   let h=`<div class="card"><div class="row"><div style="width:52px;height:52px;border-radius:14px;background:linear-gradient(135deg,#3b8cff,#b47cff);display:grid;place-items:center;font:900 22px system-ui;color:#fff">${S.lvl}</div><div style="flex:1"><b>${esc(rankOf(S.lvl))}</b><div class="mu sm">${fmt(S.xp)} XP${S.lvl<MAXL?` · noch ${fmt(b-S.xp)} XP bis Level ${S.lvl+1}`:' · Höchststufe'}</div>${bar(f)}</div></div>`;
@@ -2203,7 +2323,7 @@ function paneOptions(){
   const rng=(k,min,max,st,t)=>`<label class="sm">${t}</label><input type="range" min="${min}" max="${max}" step="${st}" value="${P[k]}" data-pref="${k}">`;
   let h=`<h2>Ansicht &amp; Einstellungen</h2>
   <div class="card"><h3 style="margin-top:0">Karte</h3>${seg('map',[['str','Karte'],['satp','Satellit'],['sat','Ohne Namen'],['dark','Dunkel']])}
-  <h3>Fahrzeuge auf der Karte</h3>${seg('vs',[['top','Draufsicht'],['side','Seitenansicht'],['dot','Statuspunkt']])}
+  <h3>Fahrzeuge auf der Karte</h3>${seg('vs',[['top','Draufsicht'],['side','Seitenansicht'],['dot','Statuspunkt']])}<div style="height:6px"></div>${seg('vlbl',[['code','Beschriftung: Kennung'],['name','Beschriftung: Name']])}<h3>Einsatzsymbole</h3>${seg('mico',[['warn','Warnzeichen'],['kat','Nach Art des Einsatzes']])}
   <div class="set" style="margin-top:10px">${rng('vsz',.6,2,.1,'Fahrzeuggröße')}${rng('ssz',.6,2,.1,'Wachengröße')}${rng('msz',.6,2,.1,'Einsatzgröße')}</div>
   ${ck('bl','Blaulicht-Animation')}${ck('lbl','Namen auf der Karte')}${ck('eta','Ankunftszeit an Fahrzeugen')}${ck('smoke','Rauch und Flammen über Bränden')}${ck('pulse','Neue Einsätze pulsieren')}${ck('grey','Einsätze bis zur Erkundung grau')}${ck('rad','Wachbereiche anzeigen')}
   <h3>Routen</h3>${seg('routes',[['off','Aus'],['sel','Ausgewählter Einsatz'],['all','Alle Fahrten']])}
@@ -2237,6 +2357,128 @@ function gfxSet(t,w,url){
   const old=GFX[t]?{...GFX[t]}:null;GFX[t]=GFX[t]||{};GFX[t][w]=url;if(!GFX[t].off)GFX[t].off=url;
   if(!saveGfx()){if(old)GFX[t]=old;else delete GFX[t];toast('Nicht genug Speicherplatz im Browser – bitte ein kleineres Bild wählen','bad');return}
   RT.gfxv=(RT.gfxv||0)+1;toast(`Grafik für ${t} gespeichert`,'ok');renderPane(1);syncMap(1);if(RT.dlg)renderDlg(1)}
+
+/* ---- look.js ---- */
+/* ---------- station & vehicle windows (management) ---------- */
+const STSUB={F:['Freiwillige Feuerwehr','Berufsfeuerwehr','Werkfeuerwehr','Flughafenfeuerwehr'],R:['Rettungswache','Notarztstandort','Rettungsdienst-Außenstelle'],
+  P:['Polizeirevier','Polizeiwache','Polizeiposten','Autobahnpolizei'],L:['Luftrettungsstation','Intensivtransport-Station']};
+const stSub=st=>st.sub||STSUB[st.t][0];
+const EXTI={bay:'ic-garage',ws:'ic-wrench',rd:'s-R',cell:'ic-cuff'};
+const pill=(ic,txt,cls='',t='')=>`<span class="pill ${cls}"${t?` title="${esc(t)}"`:''}><svg><use href="#${ic}"/></svg>${txt}</span>`;
+const eqIcons=v=>`<span class="eqi">${eqOf(v).map(([g,t])=>`<svg><title>${esc(t)}</title><use href="#${g}"/></svg>`).join('')}</span>`;
+const fmsB=(s,big)=>`<span class="fmsb${big?' big':''}" style="background:${STC[s]}" title="Status ${s}: ${esc(STT[s])}">${s}</span>`;
+const segP=(k,opts)=>`<div class="seg2">${opts.map(([v,n])=>`<button class="${P[k]===v?'on':''}" data-setp="${k}" data-v="${v}">${n}</button>`).join('')}</div>`;
+const wTabs=(act,cur,tabs)=>`<div class="wtabs" role="tablist">${tabs.map(([k,n,b])=>`<button role="tab" class="${cur===k?'on':''}" data-act="${act}" data-k="${k}" aria-selected="${cur===k}">${n}${b!=null&&b!==''?`<small>${b}</small>`:''}</button>`).join('')}</div>`;
+
+/* vehicle card as in the station window: picture, status, code, equipment, mission, pills */
+function vCard(v){
+  const m=v.m&&mOf(v.m),tc=tankCap(v),hp=Math.round(v.hp);
+  let p='';
+  if(tc)p+=pill('ic-drop',Math.round(v.tank/tc*100)+' %','cy','Wasser im Tank: '+fmt(v.tank)+' l');
+  if(airCap(v))p+=pill('ic-lung',Math.ceil(v.air/BOT)+'/'+AB[v.t],'','Atemschutzflaschen');
+  p+=pill('ic-wrench',hp+' %',hp<35?'bad':hp<60?'wa':'ok','Zustand');
+  if(v.hp<99&&v.s===2)p+=`<button class="pill act" data-act="repV" data-id="${v.id}" title="Jetzt reparieren"><svg><use href="#ic-cash"/></svg>${fmt(repairCost(v))} €</button>`;
+  return `<div class="vc${RT.selV===v.id?' sel':''}" data-act="openV" data-id="${v.id}">
+<div class="vci${blOn(v)?' on':''}">${sprite(v)}${fmsB(v.s)}</div>
+<div class="vcb"><div class="vct"><b>${esc(vName(v))}</b><span>${esc(v.t)}</span></div>
+<div class="vcc"><span class="code">${esc(vCode(v))}</span>${eqIcons(v)}</div>
+${m?`<button class="mchip" data-act="openM" data-id="${m.id}" title="Zum Einsatz"><svg><use href="#i-t"/></svg><span>${esc(CI[m.ci].kw)} · ${esc(mName(m))}</span></button>`:`<div class="vcs">${vText(v)}</div>`}
+<div class="vcp">${p}</div></div></div>`}
+
+function stationDetail(st){
+  const vs=S.v.filter(v=>v.st===st.id),d=STY[st.t],tab=RT.stTab||'w',c=KC[st.t];
+  RT.adrQ=RT.adrQ||new Set();
+  if(st.adr==null&&!RT.adrQ.has(st.id)){RT.adrQ.add(st.id);
+    photonAdr(st.ll).then(a=>{const x=S&&S.st.find(s=>s.id===st.id);if(!x)return;x.adr=a||'';if(RT.tab==='s'&&RT.view.s===st.id&&!paneBusy())renderPane(1)})}
+  const fr=vs.filter(v=>v.s===2).length,out=vs.filter(v=>v.m).length,ex=Object.entries(EXT).filter(([,x])=>x.for.includes(st.t)),nex=ex.reduce((a,[k])=>a+(st.ext[k]||0),0);
+  let h=`<div class="hero" style="--c:${c}">${stSVG(st)}<div class="hbar"><button class="hb" data-act="back" title="Zurück zu allen Wachen"><svg><use href="#ic-back"/></svg>Wachen</button><span class="sp"></span><button class="hb" data-act="flyS" data-id="${st.id}" title="Auf der Karte zeigen" aria-label="Auf der Karte zeigen"><svg><use href="#ic-pin"/></svg></button></div></div>`;
+  h+=`<div class="whd"><span class="tchip" style="--c:${c}"><svg><use href="#s-${st.t}"/></svg>${esc(stSub(st))}</span>
+<input class="wtitle" type="text" value="${esc(st.n)}" data-ren="s:${st.id}" maxlength="40" title="Name der Wache ändern" aria-label="Name der Wache">
+<div class="wsub"><svg><use href="#ic-pin"/></svg><span class="ell">${st.adr==null?'Adresse wird gesucht …':esc(st.adr||(st.ll[0].toFixed(4)+', '+st.ll[1].toFixed(4)))}</span><span class="wid"># ${esc(st.id.toUpperCase())}</span></div></div>`;
+  h+=wTabs('stTab',tab,[['w','Wache'],['f','Fahrzeuge',vs.length+'/'+capOf(st)],['e','Erweiterungen',ex.length?nex+'/'+ex.reduce((a,[,x])=>a+x.max,0):'']]);
+  if(tab==='f'){
+    const acts=(vs.some(v=>v.hp<99&&v.s===2)?`<button class="btn sm" data-act="repAll" data-id="${st.id}"><svg><use href="#ic-wrench"/></svg>Alle reparieren</button>`:'')
+      +(st.t==='P'&&vs.some(v=>VT[v.t].pc&&isFree(v)&&v.s===2)?`<button class="btn sm" data-act="patAll" data-id="${st.id}">Alle auf Streife</button>`:'');
+    if(acts)h+=`<div class="row w" style="margin-bottom:8px">${acts}</div>`;
+    h+='<div class="vcl">'+(vs.map(vCard).join('')||'<div class="empty">Noch keine Fahrzeuge auf dieser Wache</div>')+'</div>';
+    const can=Object.entries(VT).filter(([t])=>canPark(st,t)),fb=freeBays(st);
+    h+=`<div class="row" style="margin:16px 0 8px"><h3 style="margin:0">Fahrzeug kaufen</h3><span class="sp"></span>${fb>0?`<span class="tag ok">${fb} Stellplatz${fb>1?'e':''} frei</span>`:'<span class="tag bad">kein Stellplatz frei</span>'}</div><div class="buyg">`
+      +can.map(([t,dd])=>{const lock=S.lvl<dd.lv;
+        return `<div class="buy${lock?' lock':''}" title="${esc(dd.ds)}"><div class="bimg">${spriteDef(t)}</div><b>${esc(t)}</b><small>${esc(dd.n)}</small><button class="btn sm ${lock?'':'pri'}" data-act="buyV" data-id="${st.id}" data-t="${t}" ${lock||fb<=0?'disabled':''}>${lock?'ab Level '+dd.lv:fmt(dd.cost)+' €'}</button></div>`}).join('')+'</div>';
+    if(fb<=0&&ex.some(([k])=>k==='bay'))h+=`<div class="mu sm" style="margin-top:8px">Mehr Platz gibt es unter <button class="lnk" data-act="stTab" data-k="e">Erweiterungen</button>.</div>`;
+  }else if(tab==='e'){
+    h+=ex.length?'<div class="exl">'+ex.map(([k,x])=>{const n=st.ext[k]||0,lock=S.lvl<x.lv,max=n>=x.max;
+      return `<div class="exc${n?' has':''}"><div class="exi" style="--c:${c}"><svg><use href="#${EXTI[k]||'ic-cog'}"/></svg></div><div class="bd"><b>${esc(x.n)}</b>${x.ds?`<small>${esc(x.ds)}</small>`:''}
+<div class="dots">${Array.from({length:x.max},(_,i)=>`<i class="${i<n?'on':''}"></i>`).join('')}<span>${n}/${x.max}</span></div></div>
+<button class="btn sm${max||lock?'':' pri'}" data-act="buyExt" data-id="${st.id}" data-k="${k}" ${max||lock?'disabled':''}>${max?'Fertig':lock?'ab Level '+x.lv:fmt(x.cost)+' €'}</button></div>`}).join('')+'</div>'
+      :'<div class="empty">Für diesen Wachentyp gibt es keine Erweiterungen.</div>';
+  }else{
+    const avg=vs.length?Math.round(vs.reduce((a,v)=>a+v.hp,0)/vs.length):100;
+    h+=`<div class="tiles"><div><b>${vs.length}<small>/${capOf(st)}</small></b><span>Fahrzeuge</span></div><div><b style="color:#2fbf5a">${fr}</b><span>Auf Wache</span></div><div><b style="color:#f0b400">${out}</b><span>Im Einsatz</span></div><div><b>${avg}<small> %</small></b><span>Zustand</span></div></div>`;
+    if(vs.length)h+=`<div class="fleet" data-act="stTab" data-k="f" title="Alle Fahrzeuge der Wache">${vs.slice(0,8).map(v=>`<div class="fv${blOn(v)?' on':''}">${sprite(v)}${fmsB(v.s)}</div>`).join('')}${vs.length>8?`<div class="fmore">+${vs.length-8}</div>`:''}</div>`;
+    if(st.t==='P')h+=`<h3>Gewahrsam ${st.cells.length}/${cellCap(st)}</h3>`+(st.cells.length?'<div class="list">'+st.cells.map((cl,i)=>`<div class="li" style="cursor:default"><svg style="width:20px;height:20px;fill:var(--mu)"><use href="#ic-cuff"/></svg><div class="bd"><b>Zelle ${i+1}</b><small>Entlassung in ${fmtT(cl.u-S.t)} · Belohnung ${fmt(cl.cr)} €</small></div></div>`).join('')+'</div>':'<div class="empty">Alle Zellen frei</div>');
+    h+=`<div class="card fset"><h4><svg><use href="#ic-cog"/></svg>Einstellungen</h4>
+<label class="fl"><span>Wachentyp</span><select data-ren="ss:${st.id}">${STSUB[st.t].map(x=>`<option${x===stSub(st)?' selected':''}>${esc(x)}</option>`).join('')}</select></label>
+<label class="fl"><span>Kennung der Leitstelle</span><input type="text" value="${esc(S.kenn||'')}" placeholder="${esc(autoKenn(S.ort))}" data-ren="kn:" maxlength="6" class="up" title="Gilt für alle Fahrzeuge ohne eigene Kennung"></label>
+<div class="mu sm">So heißen deine Fahrzeuge: <b class="code">${esc(kennOf())}-LF01</b>, <b class="code">${esc(kennOf())}-RTW02</b> … Einzelne Kennungen änderst du im Fahrzeug unter „Anpassen“.</div></div>`;
+    const val=Math.round(d.cost*.5+vs.reduce((a,v)=>a+VT[v.t].cost*.5,0));
+    h+=`<div style="margin-top:14px"><button class="btn bad blk" data-act="sellS" data-id="${st.id}">Wache verkaufen (+${fmt(val)} €)</button></div>`;
+  }
+  return h}
+
+function vehicleDetail(v){
+  const d=VT[v.t],k=kOf(v),st=stOf(v),C=colsOf(v),on=blOn(v)||RT.prevBl,tab=RT.vTab||'o',c=KC[k],m=v.m&&mOf(v.m);
+  const back=RT.vFrom&&S.st.find(s=>s.id===RT.vFrom);
+  let h=`<div class="hero vh" style="--c:${c}"><div class="hbar"><button class="hb" data-act="backV" title="Zurück"><svg><use href="#ic-back"/></svg>${back?esc(back.n):'Fuhrpark'}</button><span class="sp"></span>`
+    +`<label class="hb ck" title="Blaulicht in der Vorschau"><input type="checkbox" data-act="prevBl" ${RT.prevBl?'checked':''}>Blaulicht</label>`
+    +(v.s!==2&&v.s!==6?`<button class="hb" data-act="flyV" data-id="${v.id}" title="Auf der Karte zeigen" aria-label="Auf der Karte zeigen"><svg><use href="#ic-pin"/></svg></button>`:'')
+    +`</div><div class="sprbig ${on?'on':''}">${sprite(v)}</div>${fmsB(v.s,1)}</div>`;
+  h+=`<div class="whd"><span class="tchip" style="--c:${c}"><svg><use href="#s-${k==='L'?'L':k}"/></svg>${esc(d.n)}</span>
+<input class="wtitle" type="text" value="${esc(v.n)}" placeholder="${esc(v.t+' '+v.idx)}" data-ren="v:${v.id}" maxlength="30" title="Eigener Name" aria-label="Name des Fahrzeugs">
+<div class="wsub"><span class="code">${esc(vCode(v))}</span>${eqIcons(v)}<span class="wid ell">${esc(st?st.n:'')}</span></div></div>`;
+  h+=wTabs('vTab',tab,[['o','Übersicht'],['c','Anpassen'],['a','Ausrüstung',v.mods.length||'']]);
+  if(tab==='c'){
+    h+=`<div class="card fset"><h4><svg><use href="#ic-edit"/></svg>Kennung &amp; Beschriftung</h4>
+<label class="fl"><span>Kennung</span><input type="text" value="${esc(v.cs||'')}" placeholder="${esc(vAuto(v))}" data-ren="cs:${v.id}" maxlength="16" title="Leer lassen für die automatische Kennung"></label>
+<label class="fl"><span>Beschriftung</span><input type="text" value="${esc(v.lb||'')}" placeholder="${esc(d.lb||'')}" data-ren="lb:${v.id}" maxlength="18" title="Text auf der Fahrzeugseite"></label>
+<div class="fl"><span>Auf der Karte</span>${segP('vlbl',[['code','Kennung'],['name','Name']])}</div>
+<div class="mu sm">Funkrufname: ${esc(callsign(v))}</div></div>`;
+    h+=`<div class="card fset"><h4><svg><use href="#ic-brush"/></svg>Lackierung</h4><div class="swl">`+LIV[k].map(([id,n,cc])=>`<button class="sw${v.liv===id?' on':''}" data-act="liv" data-id="${v.id}" data-k="${id}" title="${esc(n)}" aria-label="${esc(n)}" style="background:linear-gradient(135deg,${cc.b} 0 58%,${cc.s} 58% 100%)"></button>`).join('')
+      +`<button class="sw${v.liv==='custom'?' on':''}" data-act="liv" data-id="${v.id}" data-k="custom" title="Eigene Farben" aria-label="Eigene Farben" style="background:conic-gradient(red,yellow,lime,cyan,blue,magenta,red)"></button></div>`
+      +`<div class="mu sm" style="margin:6px 0">${esc(v.liv==='custom'?'Eigene Farben':((LIV[k].find(x=>x[0]===v.liv)||LIV[k][0])[1]))}</div>`;
+    if(v.liv==='custom'){const cl=v.cl||{b:C.b,s:C.s};h+=`<div class="row" style="margin-bottom:8px"><label class="sm colp">Karosserie <input type="color" value="${cl.b}" data-col="b" data-id="${v.id}"></label><label class="sm colp">Streifen <input type="color" value="${cl.s}" data-col="s" data-id="${v.id}"></label></div>`}
+    h+=`<button class="btn sm" data-act="livAll" data-id="${v.id}">Auf alle ${esc(v.t)} übertragen</button></div>`;
+    h+=`<div class="card fset"><h4><svg><use href="#ic-ul"/></svg>Eigene Grafik</h4>${gfxRow(v.t)}</div>`;
+  }else if(tab==='a'){
+    const eq=eqOf(v);
+    h+=`<div class="card fset"><h4><svg><use href="#ic-tool"/></svg>An Bord</h4>`+(eq.length?'<div class="eql">'+eq.map(([g,t])=>`<div><svg><use href="#${g}"/></svg><span>${esc(t)}</span></div>`).join('')+'</div>':'<div class="mu sm">Keine besondere Ausrüstung.</div>');
+    if(tankCap(v))h+=`<div class="fl"><span>Wasser</span><span>${fmt(v.tank)} / ${fmt(tankCap(v))} l ${bar(v.tank/tankCap(v),'cy')}</span></div>`;
+    if(airCap(v))h+=`<div class="fl"><span>Atemschutz</span><span>${Math.ceil(v.air/BOT)}/${AB[v.t]} Flaschen</span></div>`;
+    h+=`<div class="mu sm">Rollen: ${rolesOf(v).map(r=>esc(ROLE[r]||r)).join(', ')}</div></div>`;
+    const mods=Object.entries(MOD).filter(([mk])=>modOk(v.t,mk));
+    if(mods.length){h+='<h3>Module</h3><div class="exl">'+mods.map(([mk,mm])=>{const has=v.mods.includes(mk),lock=S.lvl<mm.lv;
+      return `<div class="exc${has?' has':''}"><div class="bd"><b>${esc(mm.n)} ${has?'<span class="tag ok">verbaut</span>':''}</b><small>${esc(mm.ds)}</small></div>${has?`<button class="btn sm" data-act="modRm" data-id="${v.id}" data-k="${mk}" ${v.s!==2?'disabled':''} title="Ausbauen (ohne Erstattung)">Ausbauen</button>`:`<button class="btn sm${lock?'':' pri'}" data-act="modAdd" data-id="${v.id}" data-k="${mk}" ${lock||v.s!==2?'disabled':''} title="${v.s!==2?'Nur auf der Wache':''}">${lock?'ab Level '+mm.lv:fmt(mm.cost)+' €'}</button>`}</div>`}).join('')+'</div>'}
+    if(tankCap(v)>=4000)h+=`<label class="ck" style="margin-top:10px"><input type="checkbox" data-act="pendDef" data-id="${v.id}" ${v.pend?'checked':''}>Pendelverkehr: holt automatisch Wasser, wenn der Tank leer ist</label>`;
+  }else{
+    if(m)h+=`<button class="mchip big" data-act="openM" data-id="${m.id}"><svg><use href="#i-t"/></svg><span>${esc(CI[m.ci].kw)} · ${esc(mName(m))}</span></button>`;
+    h+=`<div class="kv card"><span>Status</span><span>${stB(v.s)} ${vText(v)}</span><span>Funkrufname</span><span>${esc(callsign(v))}</span><span>Wache</span><span>${esc(st?st.n:'')}</span>`;
+    if(v.s===3||v.s===7||v.s===1){const a=etaOf(v);if(a)h+=`<span>Ankunft in</span><span>${fmtT(a)}</span>`}
+    if(tankCap(v))h+=`<span>Wassertank</span><span>${fmt(v.tank)} / ${fmt(tankCap(v))} l ${bar(v.tank/tankCap(v),'cy')}</span>`;
+    if(hoseOf(v))h+=`<span>Schlauch</span><span>${fmt(hoseOf(v))} m</span>`;
+    if(d.tr)h+=`<span>Patienten</span><span>bis ${d.tr}</span>`;if(d.pc)h+=`<span>Gefangene</span><span>bis ${d.pc}</span>`;
+    h+=`<span>Kilometer</span><span>${fmt(v.km)} km</span><span>Zustand</span><span>${Math.round(v.hp)} % ${bar(v.hp/100,v.hp<35?'bad':v.hp<60?'wa':'ok')}</span></div>`;
+    let a='';
+    if(v.s===2&&v.hp<99)a+=`<button class="btn" data-act="repV" data-id="${v.id}"><svg><use href="#ic-wrench"/></svg>Reparieren (${fmt(repairCost(v))} €)</button>`;
+    if(d.pc&&isFree(v)&&v.job!=='patrol')a+=`<button class="btn pri" data-act="patrol" data-id="${v.id}">Auf Streife schicken</button>`;
+    if(v.job==='patrol')a+=`<button class="btn" data-act="home" data-id="${v.id}">Streife beenden</button>`;
+    if(v.s===3||v.s===4)a+=`<button class="btn bad" data-act="recallV" data-id="${v.id}">Zurückalarmieren</button>`;
+    if(a)h+=`<div class="row w" style="margin-bottom:10px">${a}</div>`;
+    const tgt=S.st.filter(s=>s.id!==v.st&&canPark(s,v.t)&&freeBays(s)>0);
+    h+=`<h3>Verwaltung</h3><div class="row w">`;
+    if(tgt.length&&v.s===2)h+=`<select id="mvSel" aria-label="Zielwache">${tgt.map(s=>`<option value="${s.id}">${esc(s.n)}</option>`).join('')}</select><button class="btn" data-act="moveV" data-id="${v.id}">Verlegen</button>`;
+    h+=`<span class="sp"></span><button class="btn bad" data-act="sellV" data-id="${v.id}" ${v.s!==2?'disabled':''}>Verkaufen (+${fmt(VT[v.t].cost/2)} €)</button></div>`;
+  }
+  return h}
 
 /* ---- dlg.js ---- */
 /* ---------- mission window ---------- */
@@ -2531,9 +2773,9 @@ async function placeBuild(ll){
   snd('ok');syncMap(1);renderPane(1);save()}
 
 /* ---------- selection helpers ---------- */
-function openStation(id){RT.selS=id;RT.view.s=id;setTab('s');syncMap(1)}
+function openStation(id){if(RT.view.s!==id)RT.stTab='w';RT.selS=id;RT.view.s=id;setTab('s');syncMap(1)}
 function openHosp(id){RT.view.s='h:'+id;setTab('s')}
-function openVehicle(id){RT.selV=id;RT.view.v=id;setTab('v');syncMap(1)}
+function openVehicle(id){if(RT.view.v!==id)RT.vTab='o';RT.selV=id;RT.view.v=id;setTab('v');syncMap(1)}
 
 /* ---------- actions ---------- */
 const ACT={
@@ -2581,12 +2823,14 @@ const ACT={
   repAll:d=>{let n=0,c=0;for(const v of S.v)if((!d.id||v.st===d.id)&&v.s===2&&v.hp<99){const k=repairCost(v);if(S.cr<k)break;if(repair(v,1)){n++;c+=k}}toast(n?`${n} Fahrzeuge in der Werkstatt (${fmt(c)} €)`:'Nichts zu reparieren oder zu wenig Geld',n?'ok':'');renderPane(1)},
   patAll:d=>{for(const v of S.v)if(v.st===d.id&&VT[v.t].pc&&v.s===2)startPatrol(v);renderPane(1)},
   /* vehicles */
-  openV:d=>openVehicle(d.id),backV:()=>{RT.view.v=null;RT.selV=null;renderPane(1);syncMap(1)},
+  openV:d=>{RT.vFrom=RT.tab==='s'&&RT.view.s&&!RT.view.s.startsWith('h:')?RT.view.s:null;openVehicle(d.id)},backV:()=>{RT.view.v=null;RT.selV=null;const f=RT.vFrom;RT.vFrom=null;if(f&&S.st.find(s=>s.id===f)){RT.view.s=f;RT.stTab='f';RT.selS=f;setTab('s');syncMap(1);return}renderPane(1);syncMap(1)},
   flyV:d=>{const v=vOf(d.id);if(v)flyTo(vpos(v),16)},
   vfk:d=>{RT.vf.k=d.k;renderPane(1)},vfs:d=>{RT.vf.s=d.k;renderPane(1)},
   repV:d=>{const v=vOf(d.id);if(v&&repair(v))renderPane(1)},
   patrol:d=>{const v=vOf(d.id);if(v){startPatrol(v);renderPane(1)}},
   home:d=>{const v=vOf(d.id);if(v){goHome(v);renderPane(1)}},
+  stTab:d=>{RT.stTab=d.k;renderPane(1);$('#pane').scrollTop=0},
+  vTab:d=>{RT.vTab=d.k;renderPane(1);$('#pane').scrollTop=0},
   prevBl:(d,el)=>{RT.prevBl=el.checked;renderPane(1)},
   liv:d=>{const v=vOf(d.id);if(!v)return;if(d.k==='custom'&&!v.cl){const c=colsOf(v);v.cl={b:c.b,s:c.s}}v.liv=d.k;emit('livery');syncMap();renderPane(1)},
   livAll:d=>{const v=vOf(d.id);if(!v)return;let n=0;for(const x of S.v)if(x.t===v.t&&x!==v){x.liv=v.liv;x.cl=v.cl?{...v.cl}:null;n++}toast(n+' Fahrzeuge umlackiert','ok');syncMap();renderPane(1)},
@@ -2607,6 +2851,7 @@ const ACT={
   closeModal:()=>{const b=RT.mBack;RT.mBack=null;closeModal();if(b)b()},cfmYes:()=>{const f=RT.cfm;RT.mBack=null;closeModal();if(f)f()},prmOk:()=>{const v=$('#prmI').value,f=RT.prm;RT.mBack=null;closeModal();if(f)f(v)},
   help:()=>helpBox(),
   snd:()=>{P.snd=P.snd?0:1;savePrefs();renderHeader();if(P.snd)snd('ok')},
+  theme:()=>{P.theme=P.theme==='dark'?'light':'dark';savePrefs();applyPrefs();if(RT.tab==='o')renderPane(1)},
   renameLs:()=>promptBox('Name deiner Leitstelle:',S.name,v=>{if(v.trim()){S.name=v.trim().slice(0,40);emit('rename');renderHeader()}}),
   fit:()=>fitAll(),
   gfxUp:d=>{const i=document.createElement('input');i.type='file';i.accept='image/png,image/webp,image/gif,image/jpeg,image/svg+xml';i.onchange=()=>gfxLoad(i.files[0],u=>gfxSet(d.t,d.w,u));i.click()},
@@ -2673,6 +2918,10 @@ function doRename(key,val){
   if(k==='v'){const v=vOf(id);if(v){v.n=val;emit('rename')}}
   if(k==='h'){const h=hOf(id);if(h&&val)h.n=val}
   if(k==='m'){const m=mOf(id);if(m){m.nm=val;emit('rename')}}
+  if(k==='ss'){const st=S.st.find(s=>s.id===id);if(st){st.sub=val;renderPane(1)}}
+  if(k==='kn'){const x=val.toUpperCase().replace(/[^A-Z0-9ÄÖÜ]/g,'').slice(0,6);if(x)S.kenn=x;else delete S.kenn;renderPane(1)}
+  if(k==='cs'){const v=vOf(id);if(v){if(val)v.cs=val.slice(0,16);else delete v.cs;renderPane(1)}}
+  if(k==='lb'){const v=vOf(id);if(v){if(val)v.lb=val.slice(0,18);else delete v.lb;renderPane(1)}}
   syncMap(1);RT.dirty=1}
 function updMapTools(){
   updLayerBtn();const c=$('#gChips');if(!c)return;
@@ -2709,6 +2958,12 @@ function gPick(i){
   if(x.k==='s')openStation(x.id);else if(x.k==='v')openVehicle(x.id);else if(x.k==='h')openHosp(x.id);
   else GPIN=L.marker(x.ll,{icon:L.divIcon({className:'lfi',html:`<div class="gpin"><svg viewBox="0 0 24 36"><path d="M12 0C5.4 0 0 5.2 0 11.7 0 20.5 12 36 12 36s12-15.5 12-24.3C24 5.2 18.6 0 12 0z" fill="#ea4335"/><circle cx="12" cy="12" r="4.4" fill="#a52714"/></svg><span>${esc(x.n)}</span></div>`,iconSize:[0,0]}),zIndexOffset:3000,interactive:false}).addTo(MAP)}
 function applyPrefs(){
+  /* the street map follows the theme: dark tiles in dark mode */
+  if(RT.thm&&RT.thm!==P.theme){if(P.theme==='dark'&&P.map==='str')P.map='dark';else if(P.theme==='light'&&P.map==='dark')P.map='str';
+    if(P.lastRoad==='str'||P.lastRoad==='dark')P.lastRoad=P.theme==='dark'?'dark':'str';savePrefs()}
+  RT.thm=P.theme;
+  const tb=$('#bTheme use');if(tb)tb.setAttribute('href',P.theme==='dark'?'#ic-sun':'#ic-moon');
+  const mc=document.querySelector('meta[name=theme-color]');if(mc)mc.content=P.theme==='dark'?'#080c12':'#eef1f6';
   document.body.classList.toggle('light',P.theme==='light');document.body.classList.toggle('sideL',P.side==='l');document.body.classList.toggle('nolbl',!P.lbl);
   if(MAP){if(document.body.dataset.base!==P.map)setBase();applyZoomVars();updMapTools();MAP.invalidateSize();syncMap(1)}}
 
@@ -2723,6 +2978,7 @@ function loadState(s){
   S=s;S.stats=S.stats||{done:0,fail:0,pat:0,sus:0,km:0,fine:0,earn:{},al:0};S.aao=S.aao||[];S.log=S.log||[];
   for(const v of S.v){v.mods=v.mods||[];if(v.mv&&!v.mv.p)v.mv=null;if(v.rw&&!v.mv&&v.to&&v.job){const j=v.job,s0=v.s;drive(v,v.to,j,v.sig);v.s=s0}
     if(v.job==='patrol'&&!v.mv){v.job=null;goHome(v)}}
+  ensureNo();
   for(const st of S.st){st.res=0;st.ext=st.ext||{};st.cells=st.cells||[]}
   for(const h of S.h){h.res=0;h.pts=h.pts||[]}
   for(const v of S.v){if(v.job==='hosp'){const h=hOf(v.h);if(h&&h.own)h.res+=v.load}if(v.job==='cell'){const st=S.st.find(s=>s.id===v.cst);if(st)st.res+=v.sus}}
