@@ -13,6 +13,9 @@
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="apple-touch-icon" href="icon-180.png">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 40'%3E%3Crect width='40' height='40' rx='9' fill='%23e5322d'/%3E%3Cpath d='M20 7l11 6v8c0 7-5 11-11 13C14 32 9 28 9 21v-8z' fill='%23fff'/%3E%3Cpath d='M18 14h4v5h5v4h-5v5h-4v-5h-5v-4h5z' fill='%23e5322d'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,400..800&display=swap">
 <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" integrity="sha256-p4NxAoJBhIIN+hmNHrzRCf9tD/miZyoHS5obTRR9BMY=" crossorigin="">
 <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js" integrity="sha256-20nQCchB9co0qIjJZRGuk2/Z9VM+kNiyxNV1lvTlZBo=" crossorigin=""></script>
 <style>
@@ -343,6 +346,200 @@ body.light{--gw:#ffffff;--gtx:#202124;--gmu:#70757a;--gline:#e8eaed;--gon:#e8f0f
 body[data-base=sat] .gp span,body[data-base=satp] .gp span,body[data-base=dark] .gp span{color:color-mix(in srgb,var(--pc) 35%,#fff);text-shadow:0 0 2px #000,0 0 3px rgba(0,0,0,.9),0 0 5px rgba(0,0,0,.6)}
 body[data-base=sat] .leaflet-tile-pane,body[data-base=satp] .leaflet-tile-pane{filter:saturate(1.12) contrast(1.04)}
 
+/* ==================== Modernes Design ==================== */
+:root{--bg:#080c12;--pn:#0f141c;--pn2:#151c26;--pn3:#1e2733;--ln:#222c39;--ln2:#2e3a4a;--tx:#edf2f8;--mu:#8b97a9;
+  --ac:#4a8cff;--ac2:#7a5cff;--ok:#22c55e;--wa:#f5b301;--bad:#f04646;
+  --sh:0 1px 2px rgba(0,0,0,.35),0 10px 28px -12px rgba(0,0,0,.65);--sh2:0 30px 70px -24px rgba(0,0,0,.75),0 2px 10px rgba(0,0,0,.35);
+  --r:16px;--glass:rgba(15,20,28,.8);--ring:0 0 0 3px color-mix(in srgb,var(--ac) 32%,transparent);
+  --font:"Inter",system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif}
+body.light{--bg:#eef1f6;--pn:#ffffff;--pn2:#f6f8fb;--pn3:#eaeef4;--ln:#e3e8ef;--ln2:#d2d9e3;--tx:#0d1626;--mu:#5d6a7d;--ac:#2f6fea;
+  --sh:0 1px 2px rgba(15,23,42,.05),0 10px 26px -14px rgba(15,23,42,.22);--sh2:0 30px 70px -28px rgba(15,23,42,.38),0 2px 10px rgba(15,23,42,.08);--glass:rgba(255,255,255,.84)}
+html,body{font-family:var(--font);letter-spacing:-.005em;font-feature-settings:"cv11","ss03"}
+*{scrollbar-width:thin;scrollbar-color:color-mix(in srgb,var(--mu) 38%,transparent) transparent}
+::selection{background:color-mix(in srgb,var(--ac) 35%,transparent)}
+input[type=text],input[type=search],input[type=number],select,textarea{background:var(--pn2);border:1px solid var(--ln2);border-radius:11px;padding:8px 12px;transition:border-color .15s,box-shadow .15s}
+input:focus,select:focus,textarea:focus{outline:none;border-color:var(--ac);box-shadow:var(--ring)}
+button:focus-visible{outline:2px solid var(--ac);outline-offset:2px}
+.leaflet-container{font-family:var(--font)}
+
+/* header */
+#hd{background:var(--glass);-webkit-backdrop-filter:blur(18px) saturate(1.6);backdrop-filter:blur(18px) saturate(1.6);border-bottom:1px solid var(--ln);min-height:62px;padding:8px 14px;gap:14px}
+.logo{width:38px;height:38px;filter:drop-shadow(0 6px 12px rgba(229,50,45,.32))}
+.brand b{font-size:15.5px;font-weight:700;letter-spacing:-.02em}
+.brand small{font-size:12px}
+.chip{background:var(--pn2);border:1px solid var(--ln);border-radius:12px;padding:0 12px;height:36px;font-weight:600;font-size:13px}
+.chip.cr svg{color:var(--ok)}
+.chip.cr b{font-weight:700;font-size:14.5px;letter-spacing:-.01em}
+.chip.lvl>span{background:linear-gradient(135deg,var(--ac),var(--ac2));border-radius:8px;min-width:26px;padding:2px 7px;box-shadow:0 4px 10px -4px color-mix(in srgb,var(--ac) 80%,transparent)}
+.chip.lvl small{color:var(--mu);font-weight:500}
+.xpb{height:6px;border-radius:99px;background:var(--pn3)}.xpb i{background:linear-gradient(90deg,var(--ac),var(--ac2));border-radius:99px}
+.chip.lage{background:color-mix(in srgb,var(--wa) 16%,transparent);border-color:color-mix(in srgb,var(--wa) 45%,transparent)}
+body.light .chip.lage{color:#8a5a00}
+.fms span{font-family:var(--font);border-radius:7px;font-weight:700}
+.seg{background:var(--pn2);border:1px solid var(--ln);border-radius:12px;padding:3px;gap:2px}
+.seg button{border-radius:9px;padding:5px 11px;font-weight:600;font-size:13px;transition:background .15s,color .15s}
+.seg button:hover{color:var(--tx)}
+.seg button.on{background:var(--ac);color:#fff;box-shadow:0 4px 12px -4px color-mix(in srgb,var(--ac) 85%,transparent)}
+.ib{width:38px;height:38px;border-radius:12px;border:1px solid var(--ln);background:var(--pn2);color:var(--tx);transition:background .15s,border-color .15s,color .15s}
+.ib:hover{background:var(--pn3);border-color:var(--ln2)}
+.ib.sm{width:32px;height:32px;border-radius:10px}.ib.sm svg{width:16px;height:16px}
+.ib.bad:hover{color:var(--bad);border-color:color-mix(in srgb,var(--bad) 50%,transparent);background:color-mix(in srgb,var(--bad) 10%,transparent)}
+
+/* side panel */
+#side{background:var(--pn);border-left:1px solid var(--ln);box-shadow:-12px 0 30px -24px rgba(0,0,0,.6)}
+body.sideL #side{border-right:1px solid var(--ln)}
+#tabs{gap:4px;padding:10px 10px 9px;background:var(--pn);border-bottom:1px solid var(--ln)}
+#tabs button{border:0;border-radius:10px;padding:8px 4px;font-weight:600;font-size:13px;transition:background .15s,color .15s}
+#tabs button:hover{background:var(--pn2);color:var(--tx)}
+#tabs button.on{background:color-mix(in srgb,var(--ac) 15%,transparent);color:var(--ac)}
+#tabs button sup{top:1px;right:3px;font-weight:700;box-shadow:0 0 0 2px var(--pn)}
+#pane{padding:14px}
+body.light #pane{background:#f3f5f9}
+h2{font-size:17px;font-weight:700;letter-spacing:-.02em}
+h3{font-size:11px;font-weight:700;letter-spacing:.07em}
+.card{background:var(--pn2);border:1px solid var(--ln);border-radius:var(--r);padding:14px}
+body.light .card,body.light .li,body.light .tile{background:#fff;border-color:var(--ln);box-shadow:0 1px 2px rgba(15,23,42,.04)}
+.li{border-radius:14px;padding:10px 12px;gap:12px;transition:border-color .15s,box-shadow .15s,transform .15s}
+.li:hover{border-color:var(--ln2);box-shadow:var(--sh);transform:translateY(-1px)}
+.li.sel{border-color:var(--ac);box-shadow:var(--ring)}
+.li .bd b{font-weight:650;letter-spacing:-.01em}
+.li .ic{width:38px;height:38px;border:0;box-shadow:inset 0 0 0 2px rgba(255,255,255,.28),0 6px 14px -6px rgba(0,0,0,.55)}
+.li .ic.sq{border-radius:12px}
+.li .att{border-color:var(--pn)}
+.tile{border-radius:14px;padding:10px 12px}
+.tile b{font-weight:700;letter-spacing:-.02em}
+.empty{border-radius:14px}
+.notice{border-radius:12px}
+.btn{border:1px solid var(--ln);background:var(--pn3);border-radius:11px;padding:8px 14px;font-weight:600;transition:background .15s,box-shadow .15s,transform .08s,border-color .15s}
+.btn:hover{filter:none;border-color:var(--ln2);background:color-mix(in srgb,var(--pn3) 88%,var(--tx))}
+.btn:active:not(:disabled){transform:translateY(1px)}
+.btn.pri{background:linear-gradient(180deg,color-mix(in srgb,var(--ac) 85%,#fff),var(--ac));border-color:transparent;color:#fff;box-shadow:inset 0 1px 0 rgba(255,255,255,.2),0 6px 16px -8px color-mix(in srgb,var(--ac) 90%,transparent)}
+.btn.ok{background:linear-gradient(180deg,#34d36d,#1fae55);border-color:transparent;color:#fff;box-shadow:inset 0 1px 0 rgba(255,255,255,.2),0 6px 16px -8px rgba(34,197,94,.8)}
+.btn.pri:hover,.btn.ok:hover{filter:brightness(1.07)}
+.btn.bad{background:transparent;color:#f87171;border-color:color-mix(in srgb,var(--bad) 45%,transparent)}
+.btn.bad:hover{background:color-mix(in srgb,var(--bad) 10%,transparent)}
+body.light .btn.bad{color:#d32626}
+.btn.sm{padding:5px 10px;border-radius:9px;font-size:12.5px}
+.btn svg{width:16px;height:16px}
+.tag{border-radius:999px;padding:2px 9px;font-weight:600}
+.bar{height:6px;border-radius:99px}.bar i{border-radius:99px}
+.seg2 button{border-radius:999px;padding:6px 12px;font-weight:600;transition:background .15s,color .15s,border-color .15s}
+.seg2 button:hover{color:var(--tx);border-color:var(--ln2)}
+.seg2 button.on{box-shadow:0 4px 12px -6px color-mix(in srgb,var(--ac) 90%,transparent)}
+body.light .seg2 button{background:#fff}body.light .seg2 button.on{background:var(--ac)}
+.grid2{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}.grid3{grid-template-columns:repeat(3,minmax(0,1fr))}
+.btn.bb{justify-content:flex-start;gap:10px;padding:10px 12px;white-space:normal;text-align:left;min-width:0;border-radius:12px}
+.btn.bb>svg{width:22px;height:22px;flex:none}
+.bbt{display:flex;flex-direction:column;min-width:0;line-height:1.25}.bbt b{font-weight:650;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.radio div{border-radius:9px}
+.radio i{border-radius:99px}
+kbd{font-family:var(--font)}
+
+/* map overlays and markers */
+#banner,#evCard{background:var(--glass);-webkit-backdrop-filter:blur(18px) saturate(1.5);backdrop-filter:blur(18px) saturate(1.5);border-radius:18px;box-shadow:var(--sh2)}
+#evCard{border:1px solid color-mix(in srgb,var(--wa) 55%,transparent);padding:16px}
+#evCard .opt button{border-radius:12px;background:var(--pn2);transition:border-color .15s,transform .1s}
+#evCard .opt button:hover{transform:translateY(-1px)}
+.toast{background:var(--pn);border:1px solid var(--ln);border-left:1px solid var(--ln);border-radius:14px;padding:10px 14px 10px 20px;box-shadow:var(--sh2);position:relative;font-weight:500}
+.toast::before{content:"";position:absolute;left:8px;top:10px;bottom:10px;width:4px;border-radius:4px;background:var(--ac)}
+.toast.ok{border-left-color:var(--ln)}.toast.ok::before{background:var(--ok)}
+.toast.bad{border-left-color:var(--ln)}.toast.bad::before{background:var(--bad)}
+.toast.lvl{background:linear-gradient(135deg,#5a3ff0,#2f6fea);border-color:transparent;color:#fff}
+.toast.lvl::before{background:rgba(255,255,255,.75)}
+.ms .mlb,.sk .slb{font-family:var(--font);font-weight:600;border-radius:999px;padding:2px 9px;background:rgba(10,14,20,.86);box-shadow:0 2px 8px rgba(0,0,0,.35)}
+.vm .vlb{font-family:var(--font);border-radius:8px;box-shadow:0 2px 8px rgba(0,0,0,.35)}
+.ms .mcnt,.sk .sfree,.ms .mbang,.vm .vdot{font-family:var(--font)}
+.sk .sq{border-radius:10px}
+.leaflet-tooltip.mtip{border-radius:12px;font-family:var(--font);background:var(--pn);color:var(--tx);border-color:var(--ln)}
+.leaflet-tooltip.mtip::before{border-top-color:var(--pn)}
+
+/* dialogs */
+.ovl{background:rgba(5,8,13,.5);-webkit-backdrop-filter:blur(4px);backdrop-filter:blur(4px)}
+#dlg.ovl{-webkit-backdrop-filter:none;backdrop-filter:none}
+.win{border-radius:22px;box-shadow:var(--sh2)}
+#dlg .win{border-radius:20px}
+.whd{padding:18px 20px 10px}
+.whd h2{font-size:21px;font-weight:750;letter-spacing:-.025em}
+.wtabs{gap:4px;padding:2px 14px 10px}
+.wtabs button{border-radius:10px;padding:7px 12px;font-weight:600;transition:background .15s,color .15s}
+.wtabs button:hover{color:var(--tx);background:var(--pn2)}
+.wtabs button.on{background:color-mix(in srgb,var(--ac) 15%,transparent);color:var(--ac)}
+.wbd{padding:16px 20px}
+.wft{padding:12px 20px}
+.call,.meas{border-radius:16px}
+.call{background:var(--pn2)}
+.req span{border-radius:999px;padding:4px 11px;font-weight:600}
+.vrow{border-radius:12px;padding:7px 9px}
+.wnode{border-radius:14px}
+.wboard{border-radius:16px}
+#modal{z-index:3500}
+
+/* start screen */
+#pick{background:
+  radial-gradient(900px 560px at 12% 8%,rgba(74,140,255,.30),transparent 62%),
+  radial-gradient(820px 560px at 92% 96%,rgba(240,70,70,.24),transparent 62%),
+  repeating-linear-gradient(0deg,rgba(255,255,255,.035) 0 1px,transparent 1px 56px),
+  repeating-linear-gradient(90deg,rgba(255,255,255,.035) 0 1px,transparent 1px 56px),
+  linear-gradient(160deg,#060a10,#0c1320)}
+#pick .box{width:min(680px,100%);border-radius:26px;padding:30px;background:var(--glass);-webkit-backdrop-filter:blur(22px) saturate(1.4);backdrop-filter:blur(22px) saturate(1.4);border:1px solid rgba(255,255,255,.08);box-shadow:var(--sh2)}
+body.light #pick .box{background:rgba(255,255,255,.97);border-color:rgba(255,255,255,.5)}
+#pick h1{font-size:32px;font-weight:800;letter-spacing:-.035em;line-height:1.05}
+.srch input{height:50px;border-radius:14px;font-size:16px}
+.srch .btn{height:50px;border-radius:14px;padding:0 20px}
+.res button{border-radius:12px;transition:border-color .15s}
+.cities{gap:8px}
+.cities button{border-radius:999px;padding:8px 14px;font-weight:600;transition:border-color .15s,color .15s,transform .1s}
+.cities button:hover{border-color:var(--ac);color:var(--ac);transform:translateY(-1px)}
+.feat{gap:8px 16px}
+.feat span::before{content:"";display:inline-block;width:7px;height:7px;border-radius:50%;background:var(--ok);margin-right:8px;vertical-align:1px;box-shadow:0 0 0 3px color-mix(in srgb,var(--ok) 22%,transparent)}
+.pkh{display:flex;align-items:center;margin:2px 0 8px}
+.pkh b{font-size:11px;font-weight:700;text-transform:uppercase;letter-spacing:.07em;color:var(--mu)}
+.lnk{border:0;background:none;color:var(--ac);font-weight:600;padding:4px 2px;font-size:13px}
+.lnk:hover{text-decoration:underline}
+.pksv{display:flex;flex-direction:column;gap:8px}
+.pks{display:flex;align-items:center;gap:12px;width:100%;text-align:left;border:1px solid var(--ln);background:var(--pn2);border-radius:16px;padding:10px 12px;transition:border-color .15s,transform .1s,box-shadow .15s}
+.pks:hover{border-color:var(--ac);transform:translateY(-1px);box-shadow:var(--sh)}
+.pks .sva{width:42px;height:42px;border-radius:13px;font-size:18px}
+.pkt{flex:1;min-width:0}.pkt b{display:block;font-weight:650;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.pkt small{display:block;color:var(--mu);font-size:12px}
+.pkp{width:32px;height:32px;padding:8px;border-radius:50%;background:var(--ac);fill:#fff;flex:none;box-shadow:0 6px 14px -6px color-mix(in srgb,var(--ac) 90%,transparent)}
+.pkor{display:flex;align-items:center;gap:12px;margin:18px 0 12px;color:var(--mu);font-size:12px}
+.pkor::before,.pkor::after{content:"";flex:1;height:1px;background:var(--ln)}
+
+/* save manager */
+.svwin{width:min(780px,100%)}
+.svtop{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin-bottom:14px}
+.svlist{display:flex;flex-direction:column;gap:10px}
+.svc{display:flex;align-items:center;gap:14px;padding:14px;border-radius:18px;background:var(--pn2);border:1px solid var(--ln);transition:border-color .15s,box-shadow .15s}
+body.light .svc{background:#fff}
+.svc:hover{border-color:var(--ln2);box-shadow:var(--sh)}
+.svc.cur{border-color:color-mix(in srgb,var(--ac) 60%,transparent);box-shadow:var(--ring)}
+.sva{width:54px;height:54px;border-radius:16px;flex:none;display:grid;place-items:center;font-weight:800;font-size:22px;color:#fff;letter-spacing:-.02em;
+  background:linear-gradient(135deg,hsl(var(--h) 78% 58%),hsl(calc(var(--h) + 45) 70% 40%));box-shadow:inset 0 1px 0 rgba(255,255,255,.25),0 8px 18px -10px hsl(var(--h) 70% 35%)}
+.svb{flex:1;min-width:0}
+.svn{display:flex;align-items:center;gap:8px;min-width:0}
+.svn b{font-size:15.5px;font-weight:700;letter-spacing:-.015em;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.svs{display:flex;flex-wrap:wrap;gap:2px 0;font-size:12.5px;margin:4px 0 3px}
+.svs span:not(:last-child)::after{content:"·";color:var(--mu);margin:0 7px}
+.svb small{color:var(--mu);font-size:12px}
+.svx{display:flex;flex-direction:column;align-items:flex-end;gap:8px;flex:none}
+.svi{display:flex;gap:4px}
+.wft .svdb{width:16px;height:16px;fill:var(--mu);flex:none}
+@media (max-width:620px){.svc{flex-wrap:wrap}.svx{flex-direction:row-reverse;width:100%;justify-content:space-between;align-items:center}.svtop .sp{display:none}}
+@media (max-width:900px){#hd{min-height:56px}.chip{height:32px;padding:0 10px}.ib{width:34px;height:34px}#pick .box{padding:22px;border-radius:22px}#pick h1{font-size:28px}}
+@media (prefers-reduced-motion:reduce){.li,.btn,.pks,.cities button,#evCard .opt button{transition:none}.li:hover,.pks:hover,.cities button:hover{transform:none}}
+#tabs button{display:flex;align-items:center;justify-content:center;gap:5px;font-size:12.5px;min-width:0}
+#tabs button sup{position:static;display:inline-grid;place-items:center;min-width:17px;height:17px;padding:0 5px;font-size:10px;line-height:1;box-shadow:none}
+.svwin .wft{flex-wrap:nowrap;align-items:flex-start}
+@media (max-width:600px){
+  #hd{display:grid;grid-template-columns:minmax(0,1fr) auto;row-gap:8px;column-gap:10px;padding:8px 10px}
+  .brand{min-width:0}.brand b{max-width:none;font-size:15px}.brand small{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .logo{width:34px;height:34px}
+  .hstat{flex:none;flex-wrap:nowrap;justify-content:flex-end;gap:6px}
+  .hctl{grid-column:1/-1;justify-content:space-between}
+  .hctl .seg{flex:1;max-width:220px}.hctl .seg button{flex:1}
+  .xpb{width:34px}
+}
+
 </style>
 </head>
 <body class="dark">
@@ -393,6 +590,13 @@ body[data-base=sat] .leaflet-tile-pane,body[data-base=satp] .leaflet-tile-pane{f
 <symbol id="ic-plus" viewBox="0 0 24 24"><path d="M11 4h2v7h7v2h-7v7h-2v-7H4v-2h7z"/></symbol>
 <symbol id="ic-bed" viewBox="0 0 24 24"><path d="M3 5h2v8h7V8h6a3 3 0 0 1 3 3v8h-2v-3H5v3H3zm5.5 2a2.5 2.5 0 1 1 0 5 2.5 2.5 0 0 1 0-5z"/></symbol>
 <symbol id="ic-star" viewBox="0 0 24 24"><path d="m12 2.5 2.9 6 6.6.9-4.8 4.6 1.2 6.5L12 17.4l-5.9 3.1 1.2-6.5-4.8-4.6 6.6-.9z"/></symbol>
+<symbol id="ic-folder" viewBox="0 0 24 24"><path d="M3 6.5A2.5 2.5 0 0 1 5.5 4h4.1c.7 0 1.3.3 1.8.8L12.8 6h5.7A2.5 2.5 0 0 1 21 8.5v9a2.5 2.5 0 0 1-2.5 2.5h-13A2.5 2.5 0 0 1 3 17.5zm2 3.5v7.5c0 .3.2.5.5.5h13c.3 0 .5-.2.5-.5V10z"/></symbol>
+<symbol id="ic-edit" viewBox="0 0 24 24"><path d="M15.6 3.6a2.1 2.1 0 0 1 3 0l1.8 1.8a2.1 2.1 0 0 1 0 3L9.1 19.7 4 21l1.3-5.1zM14.2 7.8 6.9 15.1l-.6 2.6 2.6-.6 7.3-7.3z"/></symbol>
+<symbol id="ic-copy" viewBox="0 0 24 24"><path d="M8 3h10a3 3 0 0 1 3 3v10a1 1 0 0 1-2 0V6a1 1 0 0 0-1-1H8a1 1 0 0 1 0-2zM5 7h10a2 2 0 0 1 2 2v10a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V9a2 2 0 0 1 2-2zm0 2v10h10V9z"/></symbol>
+<symbol id="ic-dl" viewBox="0 0 24 24"><path d="M12 3a1 1 0 0 1 1 1v9.6l3.3-3.3a1 1 0 1 1 1.4 1.4l-5 5a1 1 0 0 1-1.4 0l-5-5a1 1 0 1 1 1.4-1.4l3.3 3.3V4a1 1 0 0 1 1-1zM4 18a1 1 0 0 1 1 1v.5c0 .3.2.5.5.5h13c.3 0 .5-.2.5-.5V19a1 1 0 1 1 2 0v.5a2.5 2.5 0 0 1-2.5 2.5h-13A2.5 2.5 0 0 1 3 19.5V19a1 1 0 0 1 1-1z"/></symbol>
+<symbol id="ic-ul" viewBox="0 0 24 24"><path d="M12 3c.3 0 .5.1.7.3l5 5a1 1 0 1 1-1.4 1.4L13 6.4V16a1 1 0 1 1-2 0V6.4L7.7 9.7a1 1 0 1 1-1.4-1.4l5-5c.2-.2.4-.3.7-.3zM4 18a1 1 0 0 1 1 1v.5c0 .3.2.5.5.5h13c.3 0 .5-.2.5-.5V19a1 1 0 1 1 2 0v.5a2.5 2.5 0 0 1-2.5 2.5h-13A2.5 2.5 0 0 1 3 19.5V19a1 1 0 0 1 1-1z"/></symbol>
+<symbol id="ic-trash" viewBox="0 0 24 24"><path d="M9 2h6a1 1 0 0 1 1 1v1h4a1 1 0 1 1 0 2h-1l-.9 13.1A3 3 0 0 1 15.1 22H8.9a3 3 0 0 1-3-2.9L5 6H4a1 1 0 0 1 0-2h4V3a1 1 0 0 1 1-1zm-2 4 .9 13c0 .6.5 1 1 1h6.2c.5 0 1-.4 1-1L17 6zm3 3a1 1 0 0 1 1 1v6a1 1 0 1 1-2 0v-6a1 1 0 0 1 1-1zm4 0a1 1 0 0 1 1 1v6a1 1 0 1 1-2 0v-6a1 1 0 0 1 1-1z"/></symbol>
+<symbol id="ic-play" viewBox="0 0 24 24"><path d="M8 5.1a1 1 0 0 1 1.5-.9l10 6.4a1.6 1.6 0 0 1 0 2.8l-10 6.4A1 1 0 0 1 8 18.9z"/></symbol>
 <symbol id="ic-truck" viewBox="0 0 24 24"><path d="M2 6h12v10h1V9h4l3 4v4h-1.6a2.5 2.5 0 0 1-4.8 0H9.4a2.5 2.5 0 0 1-4.8 0H2zm15 4.5V13h3l-1.8-2.5z"/></symbol>
 </defs></svg>
 <div id="app">
@@ -410,6 +614,7 @@ body[data-base=sat] .leaflet-tile-pane,body[data-base=satp] .leaflet-tile-pane{f
   </div>
   <div class="hctl">
     <div class="seg" id="spd" title="Spielgeschwindigkeit (Leertaste: Pause)"><button data-spd="0">❚❚</button><button data-spd="1">1×</button><button data-spd="2">2×</button><button data-spd="4">4×</button></div>
+    <button class="ib" data-act="saves" title="Spielstände verwalten" aria-label="Spielstände verwalten"><svg><use href="#ic-folder"/></svg></button>
     <button class="ib" data-act="snd" id="bSnd" title="Ton an/aus (M)"><svg><use href="#ic-snd"/></svg></button>
     <button class="ib" data-act="help" title="Hilfe und Tastenkürzel (H)">?</button>
   </div>
@@ -447,7 +652,7 @@ body[data-base=sat] .leaflet-tile-pane,body[data-base=satp] .leaflet-tile-pane{f
 (function(){"use strict";
 /* ---- data.js ---- */
 /* ---------- constants ---------- */
-const SIG=4,LIM=300,PATCR=200,HCOST=40000,WS=12,KEY='einsatzzentrale-welt-2',PKEY='einsatzzentrale-welt-prefs-2';
+const SIG=4,LIM=300,PATCR=200,HCOST=40000,WS=12,KEY='einsatzzentrale-welt-2',AKEY='einsatzzentrale-welt-active',PKEY='einsatzzentrale-welt-prefs-2';
 const OSRM='https://router.project-osrm.org';
 const OVERPASS=['https://overpass-api.de/api/interpreter','https://overpass.kumi.systems/api/interpreter'];
 const KC={F:'#e5322d',R:'#f08a00',P:'#1f5fd0',L:'#b3122e'};
@@ -1581,7 +1786,7 @@ function initMap(){
   MAP.on('click',onMapClick);
   MAP.on('zoomend',()=>{applyZoomVars();RT.mapDirty=1});
   MAP.on('zoomstart',()=>LY.pl&&LY.pl.clearLayers());
-  MAP.on('moveend',()=>{updLayerBtn();plUpdate();if(S&&S.phase==='play'){P.view={c:ll5([MAP.getCenter().lat,MAP.getCenter().lng]),z:MAP.getZoom()};savePrefs()}});
+  MAP.on('moveend',()=>{updLayerBtn();plUpdate();if(S&&S.phase==='play'){P.view=S.view={c:ll5([MAP.getCenter().lat,MAP.getCenter().lng]),z:MAP.getZoom()};savePrefs()}});
   applyZoomVars()}
 function setBase(){
   if(BASE)MAP.removeLayer(BASE);for(const r of REF)MAP.removeLayer(r);REF=[];
@@ -1879,8 +2084,8 @@ function paneStations(){
   if(RT.view.s){const id=RT.view.s;if(id.startsWith('h:')){const h=hOf(id.slice(2));if(h)return hospDetail(h)}else{const st=S.st.find(s=>s.id===id);if(st)return stationDetail(st)}RT.view.s=null}
   let h=`<div class="row" style="margin-bottom:8px"><h2 style="margin:0">Wachen</h2><span class="sp"></span><span class="mu sm">${S.st.length} Wachen · ${S.v.length} Fahrzeuge</span></div>`;
   h+=`<div class="card"><b>Neue Wache bauen</b><div class="grid2" style="margin-top:8px">`+Object.entries(STY).map(([k,d])=>{const lock=S.lvl<d.lv;
-    return `<button class="btn${lock?' lock':''}" data-act="build" data-k="${k}" ${lock?'disabled':''} title="${esc(d.ds)}"><svg style="fill:${KC[k]}"><use href="#s-${k}"/></svg>${d.n}<span class="mu sm">${lock?'ab Lvl '+d.lv:fmt(d.cost)}</span></button>`}).join('')
-   +`<button class="btn${S.lvl<HOS.lv?' lock':''}" data-act="build" data-k="H" ${S.lvl<HOS.lv?'disabled':''} title="Eigenes Krankenhaus: Patienten bringen zusätzlich ${HOS.pay} €"><svg style="fill:#e5322d"><use href="#s-H"/></svg>Krankenhaus<span class="mu sm">${S.lvl<HOS.lv?'ab Lvl '+HOS.lv:fmt(HOS.cost)}</span></button></div></div>`;
+    return `<button class="btn bb${lock?' lock':''}" data-act="build" data-k="${k}" ${lock?'disabled':''} title="${esc(d.ds)}"><svg style="fill:${KC[k]}"><use href="#s-${k}"/></svg><span class="bbt"><b>${d.n}</b><span class="mu sm">${lock?'ab Level '+d.lv:fmt(d.cost)+' €'}</span></span></button>`}).join('')
+   +`<button class="btn bb${S.lvl<HOS.lv?' lock':''}" data-act="build" data-k="H" ${S.lvl<HOS.lv?'disabled':''} title="Eigenes Krankenhaus: Patienten bringen zusätzlich ${HOS.pay} €"><svg style="fill:#e5322d"><use href="#s-H"/></svg><span class="bbt"><b>Krankenhaus</b><span class="mu sm">${S.lvl<HOS.lv?'ab Level '+HOS.lv:fmt(HOS.cost)+' €'}</span></span></button></div></div>`;
   for(const t of ['F','R','P','L']){const ss=S.st.filter(s=>s.t===t);if(!ss.length)continue;
     h+=`<h3>${{F:'Feuerwachen',R:'Rettungswachen',P:'Polizeireviere',L:'Luftrettungsstationen'}[t]}</h3><div class="list">`+ss.map(st=>{const vs=S.v.filter(v=>v.st===st.id),fr=vs.filter(v=>v.s===2).length,rep=vs.filter(v=>v.hp<50).length;
       return `<div class="li" data-act="openS" data-id="${st.id}">${orgIc(t,'s-'+t,1)}<div class="bd"><b>${esc(st.n)}</b><small>${fr} von ${vs.length} frei · ${capOf(st)} Stellplätze${t==='P'?` · Zellen ${st.cells.length}/${cellCap(st)}`:''}${rep?` · ${rep} reparaturbedürftig`:''}</small></div><div class="row" style="gap:3px">${vs.slice(0,6).map(v=>stB(v.s)).join('')}</div></div>`}).join('')+'</div>'}
@@ -2012,8 +2217,8 @@ function paneOptions(){
   <div class="card"><h3 style="margin-top:0">Eigene Fahrzeuggrafiken</h3><p class="mu sm" style="margin-top:0">Lade pro Fahrzeugtyp ein eigenes Bild hoch (PNG, WebP, GIF oder SVG, am besten mit transparentem Hintergrund, Fahrzeug nach rechts). Optional ein zweites Bild mit eingeschaltetem Blaulicht. Bitte nur Grafiken verwenden, die du selbst erstellt hast oder nutzen darfst.</p>
   <div class="list">${Object.keys(VT).map(t=>`<div class="li" style="cursor:default"><div class="thumb">${spriteDef(t)}</div><div class="bd"><b>${t}</b><small>${esc(VT[t].n)}${GFX[t]?' · eigene Grafik'+(GFX[t].on?' + Blaulicht':''):''}</small></div>${gfxBtns(t)}</div>`).join('')}</div></div>
   <div class="card"><h3 style="margin-top:0">Notizblock</h3><textarea data-pref="notes" rows="4" style="width:100%" placeholder="Eigene Notizen …">${esc(P.notes)}</textarea></div>
-  <div class="card"><h3 style="margin-top:0">Spielstand</h3><div class="row w"><button class="btn" data-act="export">Exportieren</button><button class="btn" data-act="import">Importieren</button><button class="btn" data-act="help">Hilfe</button></div>
-  <div class="row w" style="margin-top:8px"><button class="btn" data-act="newCity">Ort wechseln (neues Spiel)</button><button class="btn bad" data-act="reset">Spielstand löschen</button></div></div>
+  <div class="card"><h3 style="margin-top:0">Spielstände</h3><p class="mu sm" style="margin-top:0">Jede Leitstelle speichert sich automatisch. Du kannst mehrere Städte nebeneinander spielen und jederzeit wechseln.</p><div class="row w"><button class="btn pri" data-act="saves"><svg><use href="#ic-folder"/></svg>Spielstände verwalten</button><button class="btn" data-act="svNew"><svg><use href="#ic-plus"/></svg>Neues Spiel</button></div>
+  <div class="row w" style="margin-top:8px"><button class="btn" data-act="export"><svg><use href="#ic-dl"/></svg>Exportieren</button><button class="btn" data-act="import"><svg><use href="#ic-ul"/></svg>Importieren</button><button class="btn" data-act="help">Hilfe</button></div></div>
   <p class="mu sm">Kartendaten © OpenStreetMap-Mitwirkende. Satellitenbilder © Esri und Partner. Straßenkarte © CARTO. Routen: OSRM. Suche: Photon. Hydranten und Krankenhäuser: Overpass API.</p>`;
   return h}
 
@@ -2266,20 +2471,21 @@ function showPick(){
   const p=$('#pick');p.classList.remove('hide');
   p.innerHTML=`<div class="box"><div class="row" style="gap:12px;margin-bottom:12px">${$('.logo').outerHTML.replace('class="logo"','class="logo" style="width:48px;height:48px"').replace(/id="lg"/,'id="lg2"').replace('url(#lg)','url(#lg2)')}<div><h1>Einsatzzentrale</h1><p style="margin:0">Leitstellen-Simulation auf der echten Weltkarte</p></div></div>
   <p>Wähle deinen Einsatzort. Jede Stadt und jedes Dorf der Welt ist spielbar, mit Satellitenbild, echten Straßen, Krankenhäusern und Hydranten.</p>
+  <div id="pkSaves"></div>
   <div class="srch"><input type="search" id="pkQ" placeholder="Ort, Stadt oder Adresse suchen …" autocomplete="off"><button class="btn pri" data-act="pkGo">Suchen</button></div>
   <div class="res" id="pkRes"></div>
   <div class="cities">${CITIES.map(([n,a,b])=>`<button data-act="pkCity" data-n="${esc(n)}" data-ll="${a},${b}">${esc(n)}</button>`).join('')}<button data-act="pkGeo">📍 Mein Standort</button></div>
-  <div class="row w" style="margin-top:14px"><button class="btn sm" data-act="import">Spielstand importieren</button>${localStorage.getItem(KEY)?'<button class="btn sm" data-act="pkCancel">Zurück zum Spiel</button>':''}</div>
+  <div class="row w" style="margin-top:14px"><button class="btn sm" data-act="import">Spielstand importieren</button>${S?'<button class="btn sm" data-act="pkCancel">Zurück zum Spiel</button>':''}</div>
   <div class="feat"><span>Karte wie Google Maps und Satellit</span><span>530+ Einsätze in 40 Leveln</span><span>Echte Routen mit Blaulicht</span><span>Wasserversorgung mit Hydranten</span><span>Lackierungen, Module, Namen</span><span>Aufträge und Ereignisse</span></div></div>`;
-  setTimeout(()=>$('#pkQ')&&$('#pkQ').focus(),50)}
+  renderPickSaves();if(innerWidth>900)setTimeout(()=>$('#pkQ')&&$('#pkQ').focus(),50)}
 async function pickSearch(){
   const q=$('#pkQ').value.trim();if(q.length<2)return;const r=$('#pkRes');r.innerHTML='<div class="mu">Suche …</div>';
   const res=await photon(q);
   if(!res){r.innerHTML='<div class="mu">Suche nicht erreichbar. Bitte Internetverbindung prüfen oder eine Stadt unten wählen.</div>';return}
   RT.pk=res;r.innerHTML=res.length?res.map((x,i)=>`<button data-act="pkRes" data-i="${i}">${esc(x.n)}</button>`).join(''):'<div class="mu">Nichts gefunden.</div>'}
 function startCity(name,ll){
-  $('#pick').classList.add('hide');
-  S=newState(name,ll);RT.view={s:null,v:null};RT.sel=null;clearMarkers();
+  $('#pick').classList.add('hide');if(S)save();
+  S=newState(name,ll);S.sid=newSid();S.created=Date.now();RT.view={s:null,v:null};RT.sel=null;clearMarkers();
   MAP.setView(ll,14);log('sys','Willkommen in der '+S.name+'! Platziere deine ersten drei Wachen.');
   setupBanner();renderPane(1);save()}
 function clearMarkers(){for(const k of ['st','h','m','v'])for(const [,mk] of MK[k])MAP.removeLayer(mk.m);for(const k of ['st','h','m','v'])MK[k].clear();for(const l of Object.values(LY))l.clearLayers()}
@@ -2398,7 +2604,7 @@ const ACT={
   aaoSave:()=>{const a=RT.aaoE;a.n=($('#aaoN').value||'AAO').slice(0,30);a.q={};for(const i of $$('[data-aaor]')){const n=parseInt(i.value,10)||0;if(n>0)a.q[i.dataset.aaor]=Math.min(9,n)}
     if(a.id){const i=S.aao.findIndex(x=>x.id===a.id);S.aao[i]=a}else{a.id='a'+uid();S.aao.push(a);emit('aao')}closeModal();renderPane(1);if(RT.dlg)renderDlg(1)},
   aaoDel:d=>{S.aao=S.aao.filter(x=>x.id!==d.id);closeModal();renderPane(1)},
-  closeModal:()=>closeModal(),cfmYes:()=>{const f=RT.cfm;closeModal();if(f)f()},prmOk:()=>{const v=$('#prmI').value,f=RT.prm;closeModal();if(f)f(v)},
+  closeModal:()=>{const b=RT.mBack;RT.mBack=null;closeModal();if(b)b()},cfmYes:()=>{const f=RT.cfm;RT.mBack=null;closeModal();if(f)f()},prmOk:()=>{const v=$('#prmI').value,f=RT.prm;RT.mBack=null;closeModal();if(f)f(v)},
   help:()=>helpBox(),
   snd:()=>{P.snd=P.snd?0:1;savePrefs();renderHeader();if(P.snd)snd('ok')},
   renameLs:()=>promptBox('Name deiner Leitstelle:',S.name,v=>{if(v.trim()){S.name=v.trim().slice(0,40);emit('rename');renderHeader()}}),
@@ -2408,10 +2614,6 @@ const ACT={
   poiChip:d=>{if(d.k==='st'){const on=!['F','R','P','L'].every(k=>P.poi[k]);for(const k of ['F','R','P','L'])P.poi[k]=on?1:0}else P.poi[d.k]=P.poi[d.k]?0:1;savePrefs();updMapTools();syncMap(1);drawWater();plUpdate()},
   gPick:d=>gPick(+d.i),
   gClr:()=>{const q=$('#gQ');q.value='';gSearch('');if(GPIN){MAP.removeLayer(GPIN);GPIN=null}q.focus()},
-  export:()=>{save();const blob=new Blob([JSON.stringify({game:'einsatzzentrale-welt',v:2,S:packState(),gfx:Object.keys(GFX).length?GFX:undefined})],{type:'application/json'});const a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download='einsatzzentrale-'+(S.ort||'spiel').replace(/[^\wäöüÄÖÜß-]+/g,'_')+'.json';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),2000)},
-  import:()=>{const i=document.createElement('input');i.type='file';i.accept='.json,application/json';i.onchange=()=>{const f=i.files[0];if(!f)return;f.text().then(t=>{try{const j=JSON.parse(t);if(!j.S||!j.S.st)throw 0;if(j.gfx&&typeof j.gfx==='object'){GFX=j.gfx;saveGfx();RT.gfxv=(RT.gfxv||0)+1}loadState(j.S);$('#pick').classList.add('hide');toast('Spielstand geladen','ok')}catch(e){toast('Datei ist kein gültiger Spielstand','bad')}})};i.click()},
-  newCity:()=>confirmBox('Neues Spiel an einem anderen Ort starten? Der aktuelle Spielstand wird überschrieben (vorher exportieren, wenn du ihn behalten willst).','Neues Spiel',()=>{closeDlg();showPick()}),
-  reset:()=>confirmBox('Spielstand wirklich löschen?','Löschen',()=>{localStorage.removeItem(KEY);S=null;location.reload()}),
   pkGo:()=>pickSearch(),pkRes:d=>{const r=RT.pk[+d.i];startCity(r.city||r.short||'Stadt',r.ll)},
   pkCity:d=>{const [a,b]=d.ll.split(',').map(Number);startCity(d.n,[a,b])},
   pkCancel:()=>{if(S)$('#pick').classList.add('hide');else location.reload()},
@@ -2512,7 +2714,11 @@ function applyPrefs(){
 
 /* ---------- save / load ---------- */
 function packState(){return JSON.parse(JSON.stringify(S,(k,v)=>(k==='c'&&Array.isArray(v)&&v.length>2&&typeof v[0]==='number')||k==='L'?undefined:v))}
-function save(){if(!S)return;try{localStorage.setItem(KEY,JSON.stringify(packState()))}catch(e){try{for(const m of S.m)if(m.w&&m.w.hy)m.w.hy=m.w.hy.slice(0,40);localStorage.setItem(KEY,JSON.stringify(packState()))}catch(e2){}}RT.lastSave=performance.now()}
+function save(){if(!S)return;if(!S.sid)S.sid=newSid();if(!S.created)S.created=Date.now();S.ts=Date.now();
+  let str;try{str=JSON.stringify(packState())}catch(e){return}
+  try{localStorage.setItem(KEY,str)}catch(e){try{for(const m of S.m)if(m.w&&m.w.hy)m.w.hy=m.w.hy.slice(0,40);str=JSON.stringify(packState());localStorage.setItem(KEY,str)}catch(e2){}}
+  try{localStorage.setItem(AKEY,S.sid)}catch(e){}
+  slotSave(S,str);RT.lastSave=performance.now()}
 function loadState(s){
   S=s;S.stats=S.stats||{done:0,fail:0,pat:0,sus:0,km:0,fine:0,earn:{},al:0};S.aao=S.aao||[];S.log=S.log||[];
   for(const v of S.v){v.mods=v.mods||[];if(v.mv&&!v.mv.p)v.mv=null;if(v.rw&&!v.mv&&v.to&&v.job){const j=v.job,s0=v.s;drive(v,v.to,j,v.sig);v.s=s0}
@@ -2522,7 +2728,8 @@ function loadState(s){
   for(const v of S.v){if(v.job==='hosp'){const h=hOf(v.h);if(h&&h.own)h.res+=v.load}if(v.job==='cell'){const st=S.st.find(s=>s.id===v.cst);if(st)st.res+=v.sus}}
   RT.sel=null;RT.view={s:null,v:null};closeDlg();if(MAP)clearMarkers();
   if(S.phase==='setup')setupBanner();else{$('#banner').classList.add('hide');if(!S.h.length)loadHospitals()}
-  if(MAP){if(P.view)MAP.setView(P.view.c,P.view.z);else fitAll()}
+  const vw=S.view||(P.view&&S.c&&hav(P.view.c,S.c)<60000?P.view:null);
+  if(MAP){if(vw)MAP.setView(vw.c,vw.z);else fitAll()}
   renderPane(1);syncMap(1)}
 
 /* ---------- main loop ---------- */
@@ -2546,11 +2753,147 @@ function boot(){
   applyPrefs();
   if(typeof L==='undefined'){document.body.insertAdjacentHTML('beforeend','<div class="ovl"><div class="win" style="width:min(460px,100%)"><div class="wbd"><h2>Karte konnte nicht geladen werden</h2><p>Für die Weltkarte braucht das Spiel eine Internetverbindung (Leaflet, Kartenkacheln, Routing). Bitte verbinde dich und lade die Seite neu.</p><button class="btn pri" onclick="location.reload()">Neu laden</button></div></div></div>');return}
   initMap();updMapTools();setTab('m');
-  let s=null;try{s=JSON.parse(localStorage.getItem(KEY)||'null')}catch(e){}
-  if(s&&s.st){loadState(s)}else showPick();
+  slotBoot().then(s=>{if(s&&s.st){loadState(s);save()}else showPick()});
   window.addEventListener('beforeunload',save);document.addEventListener('visibilitychange',()=>{if(document.hidden)save()});
   window.addEventListener('resize',()=>MAP&&MAP.invalidateSize());
   requestAnimationFrame(loop)}
+
+/* ---- saves.js ---- */
+/* ---------- Spielstände: mehrere Leitstellen, gespeichert in IndexedDB ----------
+   Das aktive Spiel liegt zusätzlich in localStorage (KEY), damit es auch beim Schließen
+   des Tabs sicher gespeichert wird. Beim Start gewinnt die neuere der beiden Kopien. */
+let _sdb=null,_svq=Promise.resolve();
+function sdb(){
+  if(!_sdb)_sdb=new Promise((res,rej)=>{
+    let r;try{r=indexedDB.open('einsatzzentrale-welt-saves',1)}catch(e){rej(e);return}
+    r.onupgradeneeded=()=>{const d=r.result;if(!d.objectStoreNames.contains('meta'))d.createObjectStore('meta',{keyPath:'id'});if(!d.objectStoreNames.contains('data'))d.createObjectStore('data')};
+    r.onsuccess=()=>res(r.result);r.onerror=()=>rej(r.error);r.onblocked=()=>rej(new Error('blocked'))
+  }).catch(e=>{_sdb=null;throw e});
+  return _sdb}
+const idbq=r=>new Promise((res,rej)=>{r.onsuccess=()=>res(r.result);r.onerror=()=>rej(r.error)});
+const idbt=t=>new Promise((res,rej)=>{t.oncomplete=()=>res();t.onerror=t.onabort=()=>rej(t.error||new Error('abort'))});
+async function slotList(){const d=await sdb();return (await idbq(d.transaction('meta').objectStore('meta').getAll())).sort((a,b)=>b.upd-a.upd)}
+async function slotMeta(id){const d=await sdb();return idbq(d.transaction('meta').objectStore('meta').get(id))}
+async function slotData(id){const d=await sdb();const s=await idbq(d.transaction('data').objectStore('data').get(id));return typeof s==='string'?JSON.parse(s):s}
+async function slotPut(meta,str){const d=await sdb();const t=d.transaction(['meta','data'],'readwrite');t.objectStore('meta').put(meta);if(str!=null)t.objectStore('data').put(str,meta.id);return idbt(t)}
+async function slotDel(id){const d=await sdb();const t=d.transaction(['meta','data'],'readwrite');t.objectStore('meta').delete(id);t.objectStore('data').delete(id);return idbt(t)}
+const newSid=()=>'s'+Date.now().toString(36)+Math.random().toString(36).slice(2,7);
+function slotMetaOf(s,str){
+  return {id:s.sid,name:s.name,ort:s.ort,c:s.c,lvl:s.lvl,cr:s.cr,t:s.t,nst:(s.st||[]).length,nv:(s.v||[]).length,
+    done:(s.stats&&s.stats.done)||0,phase:s.phase,created:s.created||Date.now(),upd:s.ts||Date.now(),size:str?str.length:0}}
+function slotSave(s,str){
+  const meta=slotMetaOf(s,str);
+  _svq=_svq.catch(()=>{}).then(()=>slotPut(meta,str)).then(()=>{RT.idbOk=1},e=>{RT.idbOk=0;console.warn('Spielstand-Speicher nicht verfügbar',e)});
+  return _svq}
+async function slotFlush(){if(S)save();try{await _svq}catch(e){}}
+/* load the newest copy of the last played game */
+async function slotBoot(){
+  let s=null;try{s=JSON.parse(localStorage.getItem(KEY)||'null')}catch(e){}
+  if(s&&!s.st)s=null;
+  let act=null;try{act=localStorage.getItem(AKEY)}catch(e){}
+  const id=(s&&s.sid)||act;
+  try{
+    if(id){const m=await slotMeta(id);if(m&&(!s||(m.upd||0)>(s.ts||0))){const s2=await slotData(id);if(s2&&s2.st){s=s2;s.sid=id}}}
+    if(!s){const l=await slotList();if(l.length){const s2=await slotData(l[0].id);if(s2&&s2.st){s=s2;s.sid=l[0].id}}}
+  }catch(e){}
+  return s}
+async function slotLoad(id){
+  if(S&&S.sid===id){closeModal();$('#pick').classList.add('hide');return}
+  await slotFlush();
+  let s2=null;try{s2=await slotData(id)}catch(e){}
+  if(!s2||!s2.st){toast('Spielstand konnte nicht geladen werden','bad');return}
+  s2.sid=id;closeModal();$('#pick').classList.add('hide');loadState(s2);save();
+  toast('Spielstand „'+esc(s2.name)+'“ geladen','ok')}
+
+/* ---------- formatting ---------- */
+const svAgo=ts=>{const d=(Date.now()-ts)/1000;if(d<60)return 'gerade eben';if(d<3600)return 'vor '+Math.round(d/60)+' Min.';if(d<86400)return 'vor '+Math.round(d/3600)+' Std.';
+  const n=Math.round(d/86400);if(n<8)return 'vor '+n+(n===1?' Tag':' Tagen');return 'am '+new Date(ts).toLocaleDateString('de-DE')};
+const svDur=t=>{const m=Math.round((t||0)/60);return m<60?m+' Min.':Math.floor(m/60)+' Std. '+(m%60)+' Min.'};
+const svSize=n=>n<1048576?Math.max(1,Math.round(n/1024))+' KB':(n/1048576).toFixed(1).replace('.',',')+' MB';
+const svHue=s=>{let h=0;for(const c of String(s||''))h=(h*31+c.charCodeAt(0))%360;return h};
+const svAva=m=>`<div class="sva" style="--h:${svHue(m.ort)}">${esc(String(m.ort||'?').slice(0,1).toUpperCase())}</div>`;
+const svFile=n=>'einsatzzentrale-'+String(n||'spiel').replace(/[^\wäöüÄÖÜß-]+/g,'_').slice(0,50)+'.json';
+function svDownload(obj,name){const blob=new Blob([JSON.stringify(obj)],{type:'application/json'});const a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download=name;document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(a.href),3000)}
+
+/* ---------- manager window ---------- */
+function svCard(m){
+  const cur=S&&S.sid===m.id;
+  const ib=(act,ic,t,c='')=>`<button class="ib sm${c}" data-act="${act}" data-id="${m.id}" title="${t}" aria-label="${t}"><svg><use href="#${ic}"/></svg></button>`;
+  return `<div class="svc${cur?' cur':''}">${svAva(m)}
+  <div class="svb"><div class="svn"><b>${esc(m.name)}</b>${cur?'<span class="tag ac">Aktuell</span>':''}${m.phase==='setup'?'<span class="tag wa">Aufbau</span>':''}</div>
+  <div class="svs"><span>${esc(m.ort)}</span><span>Level ${m.lvl}</span><span>${fmt(m.cr)} €</span><span>${m.nst} ${m.nst===1?'Wache':'Wachen'}</span><span>${m.nv} Fahrzeuge</span></div>
+  <small>${m.done} Einsätze · Spielzeit ${svDur(m.t)} · ${cur?'läuft gerade':'gespielt '+svAgo(m.upd)}</small></div>
+  <div class="svx">${cur?'<button class="btn sm" data-act="closeModal">Weiterspielen</button>':`<button class="btn pri sm" data-act="svLoad" data-id="${m.id}"><svg><use href="#ic-play"/></svg>Laden</button>`}
+  <div class="svi">${ib('svRen','ic-edit','Umbenennen')}${ib('svCopy','ic-copy','Sicherungskopie anlegen')}${ib('svExp','ic-dl','Als Datei exportieren')}${ib('svDel','ic-trash','Löschen',' bad')}</div></div></div>`}
+async function openSaves(){
+  showModal(`<div class="win svwin"><div class="whd"><div style="flex:1"><h2>Spielstände</h2><div class="sub">Jede Leitstelle speichert sich automatisch. Du kannst beliebig viele Städte nebeneinander spielen.</div></div><button class="ib" data-act="closeModal" aria-label="Schließen"><svg><use href="#ic-x"/></svg></button></div>
+  <div class="wbd"><div class="svtop"><button class="btn pri" data-act="svNew"><svg><use href="#ic-plus"/></svg>Neues Spiel</button><button class="btn" data-act="import"><svg><use href="#ic-ul"/></svg>Datei importieren</button><span class="sp"></span><button class="btn" data-act="svExpAll"><svg><use href="#ic-dl"/></svg>Alle sichern</button></div>
+  <div id="svList" class="svlist"><div class="mu">Lade Spielstände …</div></div></div>
+  <div class="wft"><svg class="svdb"><use href="#ic-folder"/></svg><span class="mu sm" id="svUse">Gespeichert in diesem Browser</span></div></div>`);
+  await slotFlush();renderSaves()}
+async function renderSaves(){
+  const box=$('#svList');if(!box)return;
+  let l;try{l=await slotList()}catch(e){box.innerHTML='<div class="notice wa">Dieser Browser erlaubt hier keinen Speicher für mehrere Spielstände (zum Beispiel im privaten Modus). Dein aktuelles Spiel wird trotzdem gespeichert. Sichere es zusätzlich mit „Alle sichern“ als Datei.</div>';return}
+  if(!$('#svList'))return;
+  box.innerHTML=l.length?l.map(svCard).join(''):'<div class="empty">Noch keine Spielstände. Starte ein neues Spiel.</div>';
+  const u=$('#svUse');if(!u)return;
+  const tot=l.reduce((a,m)=>a+(m.size||0),0);
+  u.textContent=l.length+(l.length===1?' Spielstand':' Spielstände')+' · '+svSize(tot)+' in diesem Browser gespeichert. Auf einem anderen Gerät über „Alle sichern“ und „Datei importieren“ übertragen.'}
+/* small list on the start screen */
+async function renderPickSaves(){
+  const box=$('#pkSaves');if(!box)return;
+  let l=[];try{await _svq;l=await slotList()}catch(e){}
+  if(!$('#pkSaves'))return;
+  if(!l.length){box.innerHTML='';return}
+  box.innerHTML=`<div class="pkh"><b>Weiterspielen</b><span class="sp"></span>${l.length>3?`<button class="lnk" data-act="saves">Alle ${l.length} Spielstände</button>`:'<button class="lnk" data-act="saves">Verwalten</button>'}</div>
+  <div class="pksv">${l.slice(0,3).map(m=>`<button class="pks" data-act="svLoad" data-id="${m.id}">${svAva(m)}<span class="pkt"><b>${esc(m.name)}</b><small>Level ${m.lvl} · ${fmt(m.cr)} € · ${S&&S.sid===m.id?'läuft gerade':svAgo(m.upd)}</small></span><svg class="pkp"><use href="#ic-play"/></svg></button>`).join('')}</div>
+  <div class="pkor"><span>oder neue Stadt wählen</span></div>`}
+async function svDelete(id){
+  const m=await slotMeta(id).catch(()=>null);const name=m?m.name:'Spielstand';
+  RT.mBack=openSaves;
+  confirmBox(`Spielstand „${esc(name)}“ wirklich löschen? Das lässt sich nicht rückgängig machen.`,'Löschen',async()=>{
+    if(S&&S.sid===id){
+      let l=[];try{l=(await slotList()).filter(x=>x.id!==id)}catch(e){}
+      if(!l.length){try{await slotDel(id)}catch(e){}try{localStorage.removeItem(KEY);localStorage.removeItem(AKEY)}catch(e){}S=null;location.reload();return}
+      await slotLoad(l[0].id)}
+    try{await slotDel(id)}catch(e){}
+    toast('Spielstand gelöscht','ok');openSaves()})}
+function svImport(j){
+  const list=Array.isArray(j.saves)?j.saves:[j.S];let n=0,last=null;
+  const ps=list.filter(s=>s&&s.st).map(s=>{s.sid=newSid();s.ts=Date.now()-(++n);const str=JSON.stringify(s);last=s;return slotPut(slotMetaOf(s,str),str)});
+  if(j.gfx&&typeof j.gfx==='object'){GFX=j.gfx;saveGfx();RT.gfxv=(RT.gfxv||0)+1}
+  return Promise.all(ps).then(()=>({n:ps.length,last}))}
+
+Object.assign(ACT,{
+  saves:()=>openSaves(),
+  svLoad:d=>slotLoad(d.id),
+  svNew:async()=>{await slotFlush();closeModal();closeDlg();showPick()},
+  svRen:async d=>{const m=await slotMeta(d.id).catch(()=>null);if(!m)return;RT.mBack=openSaves;
+    promptBox('Neuer Name für diese Leitstelle:',m.name,async v=>{v=v.trim().slice(0,40);
+      if(v){if(S&&S.sid===d.id){S.name=v;renderHeader();await slotFlush()}else{const s=await slotData(d.id);if(s){s.name=v;const str=JSON.stringify(s);await slotPut({...m,name:v,size:str.length},str)}}}
+      openSaves()})},
+  svCopy:async d=>{if(S&&S.sid===d.id)await slotFlush();const s=await slotData(d.id).catch(()=>null);if(!s)return;
+    s.sid=newSid();s.name=(s.name+' (Kopie '+new Date().toLocaleString('de-DE',{day:'2-digit',month:'2-digit',hour:'2-digit',minute:'2-digit'})+')').slice(0,60);
+    s.created=Date.now();s.ts=Date.now()-1;const str=JSON.stringify(s);
+    try{await slotPut(slotMetaOf(s,str),str);toast('Sicherungskopie angelegt','ok')}catch(e){toast('Kopie konnte nicht gespeichert werden (Speicher voll?)','bad')}renderSaves()},
+  svExp:async d=>{if(S&&S.sid===d.id)await slotFlush();const s=(await slotData(d.id).catch(()=>null))||(S&&S.sid===d.id?packState():null);if(!s)return;
+    svDownload({game:'einsatzzentrale-welt',v:2,S:s,gfx:Object.keys(GFX).length?GFX:undefined},svFile(s.name))},
+  svExpAll:async()=>{await slotFlush();let l=[];try{l=await slotList()}catch(e){}
+    const saves=[];for(const m of l){const s=await slotData(m.id).catch(()=>null);if(s)saves.push(s)}
+    if(!saves.length&&S)saves.push(packState());
+    svDownload({game:'einsatzzentrale-welt',v:2,saves,gfx:Object.keys(GFX).length?GFX:undefined},'einsatzzentrale-alle-spielstaende-'+new Date().toISOString().slice(0,10)+'.json');
+    toast(saves.length+(saves.length===1?' Spielstand':' Spielstände')+' als Datei gesichert','ok')},
+  svDel:d=>svDelete(d.id),
+  export:()=>ACT.svExp({id:S.sid}),
+  import:()=>{const i=document.createElement('input');i.type='file';i.accept='.json,application/json';
+    i.onchange=()=>{const f=i.files[0];if(!f)return;f.text().then(async t=>{let j;try{j=JSON.parse(t);if(!(j.S&&j.S.st)&&!Array.isArray(j.saves))throw 0}catch(e){toast('Datei ist kein gültiger Spielstand','bad');return}
+      try{await slotFlush();const r=await svImport(j);
+        if(r.n===1){await slotLoad(r.last.sid);toast('Spielstand importiert','ok')}else{toast(r.n+' Spielstände importiert','ok');openSaves()}}
+      catch(e){if(j.S&&j.S.st){j.S.sid=newSid();loadState(j.S);$('#pick').classList.add('hide');save();toast('Spielstand geladen','ok')}else toast('Import fehlgeschlagen','bad')}})};
+    i.click()},
+  newCity:()=>ACT.svNew(),
+  reset:()=>S&&svDelete(S.sid)
+});
 
 boot();
 })();
